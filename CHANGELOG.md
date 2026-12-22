@@ -9,36 +9,28 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - `bootstrap/setup.sh`: one-command machine setup that auto-detects OS/Shell, resolves the rc file, backs up and installs
 - Vim configuration management with separate `vim/macos.vim` and `vim/linux.vim`, shared common/theme modules, local override, and non-destructive install/uninstall scripts
 - Vim unit and integration tests, plus `vim -S` syntax checks in `scripts/lint.sh`
-- `config/templates/*.example` as the only tracked local-config templates; machine-local configs use `local.sh` / `local.vim` under the XDG config directory and are gitignored
+- `config/templates/*.example` as tracked local-config templates; machine-local configs use `local.sh` / `local.vim` under the XDG config directory and are gitignored
 - `bootstrap/init-local.sh` to force first-run local config creation from templates without overwriting existing files
-- `.gitignore` rules for `*.local`, `*.local.*`, `*.exp`, `*.exp.*`, `local.sh`, `local.vim` and `.env.local`
+- `.gitignore` rules for `*.local`, `*.local.*`, `*.exp`, `*.exp.*`, `local.sh`, `local.vim`, `.env.local`, `github.env` and `.env.github`
 - `config/templates/vimrc.macos.slate.example`: standalone macOS Vim config template (slate / cool dark, eye-friendly, no machine-specific data)
-
-
 - `scripts/github-api.sh` and `config/templates/github.env.example` for authenticated GitHub operations without committing tokens
-
-- `.github/CODEOWNERS` and `docs/development/BRANCH-PROTECTION.md` defining protected `main`, required checks and PR governance
-
-
+- `.github/CODEOWNERS` and `docs/development/BRANCH-PROTECTION.md` defining protected `main` and required checks
 - AGENTS.md section 29 defining the natural-language trigger workflow
 - Integration tests for the setup workflow in temporary HOME directories
 
-### Fixed
-
-- Fixed: machine setup now honors the detected login shell (`$SHELL`) instead of a literal shell keyword in the request; added `sh` → `~/.profile` support
-- Shell detection now prefers the current interpreter (`BASH_VERSION`/`ZSH_VERSION`) over `$SHELL`, so `df-doctor` reports `bash` when running inside Bash even if the login shell is zsh
-- CI checkout now uses the PR head branch explicitly, avoiding unavailable merge refs under protected-branch rules
-- CI checkout upgraded to `actions/checkout@v7.0.1` to support the repository's SHA-256 Git object format and avoid checkout failures on GitHub runners
-- Vim unit test now asserts the macOS/Linux module guard instead of `clipboard=unnamed`, which is unavailable in minimal CI Vim builds
-
-
-
-
 ### Changed
 
-- CI lint now passes with ShellCheck 0.10.0 and shfmt 3.10.0: all shell files were formatted with the exact CI flags, and remaining ShellCheck findings were resolved with targeted explanations for intentional literal shell snippets and module-consumed variables
+- Branch protection switched to personal-developer mode: PR required, status checks required, no human approval / Code Owner review gate
+- Public docs and templates generalized to remove machine names, user names, internal IPs, MACs and real home paths
+- CI checkout now uses the PR head branch explicitly and uses `actions/checkout@v7.0.1` for SHA-256 Git repositories
+- GitHub API helper reads `GH_TOKEN` from `~/.config/github.env` or environment without printing it
 
-- AGENTS.md now requires an explicit post-change report for every task that modifies repository or machine configuration
+### Fixed
+
+- Machine setup honors the detected login shell (`$SHELL`) instead of a literal shell keyword in the request; added `sh` to `~/.profile` support
+- Shell detection prefers the current interpreter (`BASH_VERSION` / `ZSH_VERSION`) over `$SHELL`
+- CI lint passes with ShellCheck 0.10.0 and shfmt 3.10.0 using the exact CI flags
+- Vim unit test asserts platform module guards instead of `clipboard=unnamed`, which is unavailable in minimal CI Vim builds
 
 ### Planned
 

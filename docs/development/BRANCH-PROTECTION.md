@@ -1,6 +1,6 @@
 # Branch Protection Policy
 
-`main` is the public release branch. It must be protected against force pushes, deletion and unreviewed direct commits.
+`main` is the public release branch. It must be protected against force pushes, deletion and direct commits. In personal-developer mode, PRs are still required, but human approval is not; required status checks are the gate.
 
 ## Required settings (GitHub UI)
 
@@ -14,10 +14,10 @@ Repository → Settings → Branches → Add branch ruleset / Branch protection 
   - ⚪ Restrict creations（通常不需要，`main` 已存在）
 - Pull request / review
   - ✅ Require a pull request before merging
-  - Required approvals: `1`
-  - ✅ Dismiss stale approvals when new commits are pushed
-  - ✅ Require review from Code Owners
-  - ✅ Require conversation resolution before merging
+  - Required approvals: `0`
+  - ⚪ Dismiss stale approvals when new commits are pushed（0 approval 模式下无意义）
+  - ⚪ Require review from Code Owners（个人开发者模式关闭，避免自我审批阻塞）
+  - ⚪ Require conversation resolution before merging（可选，个人项目可关闭）
 - Automated verification
   - ✅ Require status checks to pass before merging
   - ✅ Require branches to be up to date before merging（若 UI 出现该子项）
@@ -63,9 +63,9 @@ curl -X PUT \
     },
     "enforce_admins": true,
     "required_pull_request_reviews": {
-      "required_approving_review_count": 1,
-      "dismiss_stale_reviews": true,
-      "require_code_owner_reviews": true
+      "required_approving_review_count": 0,
+      "dismiss_stale_reviews": false,
+      "require_code_owner_reviews": false
     },
     "restrictions": null,
     "allow_force_pushes": false,
