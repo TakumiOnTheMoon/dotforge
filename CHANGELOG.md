@@ -26,6 +26,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - Shell detection now prefers the current interpreter (`BASH_VERSION`/`ZSH_VERSION`) over `$SHELL`, so `df-doctor` reports `bash` when running inside Bash even if the login shell is zsh
 - CI checkout now uses the PR head branch explicitly, avoiding unavailable merge refs under protected-branch rules
 - CI checkout upgraded to `actions/checkout@v7.0.1` to support the repository's SHA-256 Git object format and avoid checkout failures on GitHub runners
+- Vim unit test now asserts the macOS/Linux module guard instead of `clipboard=unnamed`, which is unavailable in minimal CI Vim builds
+
 
 
 
