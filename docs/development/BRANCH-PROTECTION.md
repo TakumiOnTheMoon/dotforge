@@ -7,7 +7,7 @@
 Repository → Settings → Branches → Add branch ruleset / Branch protection rule for `main`:
 
 - Branch lifecycle
-  - ✅ Restrict updates（允许 PR 合并，但禁止直接 push `main`）
+  - ⚪ Restrict updates（不要启用：Rulesets 中会连 PR merge 一起阻止；用 Require a pull request before merging 阻止直推）
   - ✅ Restrict deletions
   - ✅ Block force pushes
   - ⚪ Require linear history（仅在仓库 merge 方式设为 squash/rebase 后启用）
@@ -70,7 +70,7 @@ curl -X PUT \
     "restrictions": null,
     "allow_force_pushes": false,
     "allow_deletions": false,
-    "required_conversation_resolution": true
+    "required_conversation_resolution": false
   }'
 ```
 

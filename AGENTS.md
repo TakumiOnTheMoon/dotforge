@@ -1531,7 +1531,7 @@ Agent 在执行时应优先运行上述脚本；不要把安装逻辑手写进 S
 
 `main` 是公开远程仓库的发布分支，必须按软件工程规范治理：
 
-- 不允许直接 push、force push 或删除 `main`；Rulesets 中启用 Restrict updates、Block force pushes、Restrict deletions
+- 不允许 force push 或删除 `main`；Rulesets 中启用 Require pull request before merging、Block force pushes、Restrict deletions、required status checks；不要启用 Restrict updates（会连 PR merge 一起阻止）
 - 所有变更通过 Pull Request 进入；个人开发者模式不要求人工 approval，避免 Agent 自我审批阻塞
 - 合并门禁是必需 status checks 通过，而不是人工 approval
 - 必须等待 `shell-lint` 与 `Portable shell tests (Ubuntu)` 通过后再合并。

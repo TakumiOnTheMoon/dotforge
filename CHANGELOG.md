@@ -21,6 +21,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Changed
 
 - Branch protection switched to personal-developer mode: PR required, status checks required, no human approval / Code Owner review gate
+- Branch protection ruleset removed Restrict updates so PR merges work while Require pull request before merging still blocks direct pushes
+
 - Public docs and templates generalized to remove machine names, user names, internal IPs, MACs and real home paths
 - CI checkout now uses the PR head branch explicitly and uses `actions/checkout@v7.0.1` for SHA-256 Git repositories
 - GitHub API helper reads `GH_TOKEN` from `~/.config/github.env` or environment without printing it
