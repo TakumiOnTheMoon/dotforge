@@ -32,7 +32,7 @@ df_pkg_manager_name() {
 
 df_pkg_available() {
   case "$(df_pkg_manager_name)" in
-    homebrew|apt|dnf|yum) return 0 ;;
+    homebrew | apt | dnf | yum) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -42,7 +42,7 @@ df_pkg_outdated() {
   df_pkg_run outdated
   _df_rc=$?
   case $(df_pkg_manager_name) in
-    dnf|yum) [ "$_df_rc" -eq 100 ] && _df_rc=0 ;;
+    dnf | yum) [ "$_df_rc" -eq 100 ] && _df_rc=0 ;;
   esac
   _df_pkg_outdated_rc=$_df_rc
   unset _df_rc
@@ -72,8 +72,8 @@ df_update() {
   _df_manager=
   while [ $# -gt 0 ]; do
     case $1 in
-      --help|-h)
-        cat <<'EOF'
+      --help | -h)
+        cat << 'EOF'
 Usage: df-update [--dry-run] [--cleanup] [--yes] [--manager NAME]
 
   --dry-run      Print the execution plan only; no command is executed.
@@ -90,14 +90,20 @@ EOF
         ;;
       --dry-run) _df_dry=1 ;;
       --cleanup) _df_cleanup=1 ;;
-      --yes|-y) _df_yes=1 ;;
+      --yes | -y) _df_yes=1 ;;
       --manager)
         shift
-        [ $# -gt 0 ] || { df_msg error '--manager requires a value'; return 2; }
+        [ $# -gt 0 ] || {
+          df_msg error '--manager requires a value'
+          return 2
+        }
         _df_manager=$1
         ;;
       --manager=*) _df_manager=${1#*=} ;;
-      *) df_msg error "unknown option: $1"; return 2 ;;
+      *)
+        df_msg error "unknown option: $1"
+        return 2
+        ;;
     esac
     shift
   done
@@ -135,9 +141,15 @@ EOF
     return 1
   fi
 
-  df_pkg_run index || { df_msg error 'package index refresh failed'; return 1; }
+  df_pkg_run index || {
+    df_msg error 'package index refresh failed'
+    return 1
+  }
   df_pkg_outdated || df_msg warn 'unable to list outdated packages; continuing'
-  df_pkg_run upgrade || { df_msg error 'package upgrade failed'; return 1; }
+  df_pkg_run upgrade || {
+    df_msg error 'package upgrade failed'
+    return 1
+  }
   if [ "$_df_cleanup" -eq 1 ]; then
     df_pkg_run cleanup || df_msg warn 'cleanup failed; upgrade already completed'
   fi

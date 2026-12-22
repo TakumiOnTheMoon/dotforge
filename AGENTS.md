@@ -1462,7 +1462,7 @@ Agent 应当直接执行下面的工作流，不需要再次询问确认。该�
 
 1. **Inspect**：确认当前仓库是 Dotforge，且 `bootstrap/setup.sh` 可执行。
 2. **Detect**：以本机实际环境为准，不以话里出现的 shell 名称为准：
-   - 优先级 1：`$SHELL`（登录 Shell）。本机当前 `$SHELL=/bin/zsh` → 改 `~/.zshrc`。
+   - 优先级 1：`$SHELL`（登录 Shell）。例如 `$SHELL` 指向 zsh 时改 `~/.zshrc`，指向 bash 时改 `~/.bashrc`；文档不写任何本机真实值。
    - 优先级 2：`$SHELL` 不可用时，按 OS 默认：macOS → zsh，Linux → bash。
    - 支持 `sh` → `~/.profile`。
    - 用户说“修改我的 bash 配置”等只是习惯说法；除非明确要求“切换默认 Shell”，不要按字面强制切到 bash。
@@ -1508,3 +1508,46 @@ Agent 在执行时应优先运行上述脚本；不要把安装逻辑手写进 S
 4. 当前状态与下一步建议。
 
 该要求适用于所有后续任务，包括只改一行文档或一条别名。若修改被撤销或未落盘，也必须说明。
+
+---
+
+## 31. 本地配置与模板规范
+
+公开仓库只提交模板，不提交任何一机一配置或用户隐私。
+
+- 跟踪模板：`config/templates/*.example`，只允许虚构值。
+- 本机配置：`${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh` 与 `local.vim`，不进 Git。
+- 实验/草稿：文件名使用 `.exp` 后缀，不进 Git。
+- 仓库内任何 `*.local`、`*.local.*`、`*.exp`、`*.exp.*` 均被 `.gitignore` 忽略。
+- 新用户克隆后必须运行 `./bootstrap/init-local.sh`：脚本从模板创建本机配置，且绝不覆盖已有文件。
+- 安装流程 `bootstrap/setup.sh` 会先调用该脚本；未完成本机配置初始化时，不得继续安装。
+
+不得把本机真实 Shell 值、机器名、用户名、主机名、IP、MAC、私钥、订阅链接或 shell history 写入任何被跟踪文件。
+
+
+---
+
+## 32. main 分支治理
+
+`main` 是公开远程仓库的发布分支，必须按软件工程规范治理：
+
+- 不允许直接 push、force push 或删除 `main`；Rulesets 中启用 Restrict updates、Block force pushes、Restrict deletions
+- 所有变更通过 Pull Request 进入；个人开发者模式不要求人工 approval，避免 Agent 自我审批阻塞
+- 合并门禁是必需 status checks 通过，而不是人工 approval
+- 必须等待 `shell-lint` 与 `Portable shell tests (Ubuntu)` 通过后再合并。
+- 合并前分支必须与 `main` 同步（strict status checks）。
+- 矩阵 job 未稳定前不加入必需检查，避免无关 runner 故障阻塞 PR。
+- 具体配置与 API 示例见 `docs/development/BRANCH-PROTECTION.md`。
+- Agent 不得尝试绕过保护规则；遇到权限或冲突问题停止并报告。
+
+---
+
+## 33. GitHub 凭据处理
+
+需要 GitHub API 权限时，只使用本机配置文件 `~/.config/github.env` 中的 `GH_TOKEN`，或环境变量 `GH_TOKEN`。
+
+- 不得把 token 写入任何被跟踪文件、聊天、Issue、PR 或日志。
+- 模板只能是 `config/templates/github.env.example`，且只能含占位符。
+- 使用 `scripts/github-api.sh` 调用 API；该脚本不打印 token。
+- token 必须是 fine-grained PAT，仅授权 `TakumiOnTheMoon/dotforge`，最小权限，定期轮换。
+- 若 token 暴露，立即撤销并重新生成。

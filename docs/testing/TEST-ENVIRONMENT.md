@@ -12,8 +12,8 @@ This file records what was actually observed, not what is planned.
 | Zsh | 5.9 |
 | `sh` | macOS POSIX sh |
 | Git | available via Homebrew |
-| ShellCheck | not installed |
-| shfmt | not installed |
+| ShellCheck | not installed system-wide; v0.10.0 official binary downloaded to `/tmp` for CI-equivalent verification |
+| shfmt | not installed system-wide; v3.10.0 official binary downloaded to `/tmp` for CI-equivalent verification |
 | Bats-core | not installed |
 | Docker/Podman | not used |
 
@@ -21,14 +21,18 @@ This file records what was actually observed, not what is planned.
 
 | Command | Observed result |
 |---|---|
-| `./scripts/lint.sh` | `bash -n` checked 45 shell files; `zsh -n` on Zsh entry points OK; ShellCheck/shfmt SKIP; lint passed |
-| `./scripts/test.sh` | All tests passed: aliases 7/7, detect 17/17, doctor 5/5, loader 4/4, packages 8/8, profile 5/5, install integration 18/18, setup integration 12/12 (76 assertions total) |
+| `./scripts/lint.sh` | `bash -n` checked 51 shell files; `vim -S` checked 5 vim files; `zsh -n` OK; ShellCheck/shfmt SKIP when tools absent; lint passed |
+| CI-equivalent lint (ShellCheck 0.10.0 + shfmt 3.10.0 from `/tmp`) | Initially failed on `fac807e` with 53 ShellCheck findings and shfmt diffs; after formatting and targeted fixes, `lint exit=0` with clean shellcheck and shfmt steps |
+| `./scripts/test.sh` | All tests passed: aliases 7/7, detect 17/17, doctor 5/5, loader 4/4, packages 8/8, profile 5/5, vim 8/8, install integration 18/18, vim install integration 10/10, setup integration 12/12, local-init integration 7/7 (101 assertions total) |
+
 | `./bootstrap/setup.sh --dry-run` | Detected macOS (Darwin) + zsh, resolved `~/.zshrc`, printed preview, wrote nothing |
 | `./bootstrap/install.sh --shell zsh --rc-file ~/.zshrc --yes` | Created `~/.zshrc` with one Dotforge block; `zsh -ic 'df-doctor'` reports `zsh 5.9` |
 | `./scripts/check.sh` | `version=0.1.0`; startup smoke: bash OK, zsh OK; secret scan: no obvious secrets found; check passed |
 | `./scripts/doctor.sh` | Darwin arm64, zsh 5.9, profile default, Homebrew detected; optional tools reported SKIP as expected |
 
 ## Not verified locally
+- Real Linux Vim host: `vim/linux.vim` is unit-tested via forced platform only; not sourced on a real Linux distribution.
+
 
 - ShellCheck and shfmt checks (tools unavailable; CI workflow installs them).
 - Real Ubuntu, CentOS Stream, RHEL or other Linux hosts.

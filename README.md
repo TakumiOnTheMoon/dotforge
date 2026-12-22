@@ -38,6 +38,18 @@ It detects macOS vs Linux and zsh vs bash, resolves `~/.zshrc` / `~/.bashrc`, ba
 
 See [docs/architecture/COMPATIBILITY.md](docs/architecture/COMPATIBILITY.md) for exact status.
 
+## Vim configuration
+
+Dotforge can also manage native Vim 9 config with separate macOS and Linux files. The baseline came from an existing macOS user `~/.vimrc`; another macOS host had no user Vim config.
+
+```sh
+./bootstrap/install-vim.sh
+./bootstrap/uninstall-vim.sh
+```
+
+See [Vim configuration](docs/user-guide/VIM.md).
+
+
 ## Quick start
 
 ```sh
@@ -93,7 +105,7 @@ Local overrides live in:
 ${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh
 ```
 
-Copy `config/examples/local.sh.example` as a starting point. Never put secrets in this file or in the repository.
+Copy `config/templates/local.sh.example` as a starting point, or run `./bootstrap/init-local.sh` to create it automatically. Never put secrets in this file or in the repository.
 
 ## Documentation
 

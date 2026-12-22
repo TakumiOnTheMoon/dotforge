@@ -1,0 +1,13 @@
+# Dotforge local shell overrides — TEMPLATE ONLY.
+# Copy to: ${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh
+# This tracked file must contain only fictional values.
+
+# DOTFORGE_PROFILE=default
+
+# Example: override a default alias after Dotforge modules load.
+# alias ll='ls -l'
+
+# Example: add a machine-specific function.
+# example_hello() { printf 'hello from local config\n'; }
+
+# Do not add secrets, hostnames, IPs, subscription URLs or real paths here.

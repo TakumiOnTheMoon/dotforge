@@ -1,0 +1,11 @@
+" Dotforge local Vim overrides — TEMPLATE ONLY.
+" Copy to: ${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.vim
+" This tracked file must contain only fictional values.
+
+" Example: override a Dotforge setting after all modules load.
+" set colorcolumn=100
+
+" Example: add a machine-specific mapping.
+" nnoremap <leader>h :nohlsearch<CR>
+
+" Do not add secrets, hostnames, IPs, subscription URLs or real paths here.

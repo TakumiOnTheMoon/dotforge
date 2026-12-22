@@ -27,7 +27,6 @@ df_profile_info() {
   printf 'profile=%s features=%s\n' "${DF_PROFILE:-unknown}" "${DF_PROFILE_FEATURES:-none}"
 }
 
-
 df_command_register 'df_profile_info|function|all|-|show active profile and features'
 
 df_command_register 'df_help|function|all|-|show command catalog (alias: df-help)'

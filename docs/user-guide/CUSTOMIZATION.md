@@ -12,7 +12,7 @@ Set `DOTFORGE_CONFIG_DIR` to override the whole config directory. The file is lo
 
 ```sh
 mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/dotforge"
-cp config/examples/local.sh.example "${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh"
+cp config/templates/local.sh.example "${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh"
 ```
 
 ## Examples

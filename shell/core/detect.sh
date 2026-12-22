@@ -17,7 +17,7 @@ DF_UNAME_BIN="${DF_UNAME_BIN:-uname}"
 DF_OS_RELEASE_FILE="${DF_OS_RELEASE_FILE:-/etc/os-release}"
 
 df_detect_os() {
-  _df_uname_s=$("$DF_UNAME_BIN" -s 2>/dev/null || printf 'unknown')
+  _df_uname_s=$("$DF_UNAME_BIN" -s 2> /dev/null || printf 'unknown')
   case $_df_uname_s in
     Darwin) DF_OS=darwin ;;
     Linux) DF_OS=linux ;;
@@ -27,10 +27,10 @@ df_detect_os() {
 }
 
 df_detect_arch() {
-  _df_uname_m=$("$DF_UNAME_BIN" -m 2>/dev/null || printf 'unknown')
+  _df_uname_m=$("$DF_UNAME_BIN" -m 2> /dev/null || printf 'unknown')
   case $_df_uname_m in
-    arm64|aarch64|AARCH64) DF_ARCH=arm64 ;;
-    x86_64|amd64|AMD64) DF_ARCH=x86_64 ;;
+    arm64 | aarch64 | AARCH64) DF_ARCH=arm64 ;;
+    x86_64 | amd64 | AMD64) DF_ARCH=x86_64 ;;
     *) DF_ARCH=unknown ;;
   esac
   [ "$DF_ARCH" != unknown ]
@@ -83,19 +83,19 @@ df_detect_distro() {
       DF_DISTRO_ID=rhel
       DF_DISTRO_FAMILY=rhel
       ;;
-    centos|centos-stream)
+    centos | centos-stream)
       DF_DISTRO_FAMILY=rhel
       case $_df_pretty in
-        *Stream*|*stream*) DF_DISTRO_ID=centos-stream ;;
+        *Stream* | *stream*) DF_DISTRO_ID=centos-stream ;;
         *)
           case $_df_version in
-            7|8) DF_DISTRO_ID=centos-legacy ;;
+            7 | 8) DF_DISTRO_ID=centos-legacy ;;
             *) DF_DISTRO_ID=centos ;;
           esac
           ;;
       esac
       ;;
-    rocky|almalinux|ol|amzn|fedora)
+    rocky | almalinux | ol | amzn | fedora)
       DF_DISTRO_ID=rhel-compatible
       DF_DISTRO_FAMILY=rhel
       ;;
@@ -105,7 +105,7 @@ df_detect_distro() {
           DF_DISTRO_ID=debian-compatible
           DF_DISTRO_FAMILY=debian
           ;;
-        *" rhel "*|*" centos "*|*" fedora "*)
+        *" rhel "* | *" centos "* | *" fedora "*)
           DF_DISTRO_ID=rhel-compatible
           DF_DISTRO_FAMILY=rhel
           ;;
@@ -144,10 +144,14 @@ df_detect_pkg_manager() {
       if df_has_cmd brew; then DF_PKG_MANAGER=homebrew; else DF_PKG_MANAGER=unknown; fi
       ;;
     linux)
-      if df_has_cmd apt-get; then DF_PKG_MANAGER=apt
-      elif df_has_cmd dnf; then DF_PKG_MANAGER=dnf
-      elif df_has_cmd yum; then DF_PKG_MANAGER=yum
-      else DF_PKG_MANAGER=unknown
+      if df_has_cmd apt-get; then
+        DF_PKG_MANAGER=apt
+      elif df_has_cmd dnf; then
+        DF_PKG_MANAGER=dnf
+      elif df_has_cmd yum; then
+        DF_PKG_MANAGER=yum
+      else
+        DF_PKG_MANAGER=unknown
       fi
       ;;
     *) DF_PKG_MANAGER=unknown ;;

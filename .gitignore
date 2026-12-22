@@ -2,8 +2,15 @@
 .config/
 .private/
 *.local
+*.local.*
+*.exp
+*.exp.*
 *.local.sh
 local.sh
+local.vim
+.env.local
+github.env
+.env.github
 
 # Test artifacts
 .tmp/
