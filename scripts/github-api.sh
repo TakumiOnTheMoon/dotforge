@@ -16,8 +16,7 @@ DF_TOKEN=${GH_TOKEN:-${GITHUB_TOKEN:-}}
 if [ -z "$DF_TOKEN" ]; then
   for DF_ENV_FILE in \
     "$HOME/.config/github.env" \
-    "${DOTFORGE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/dotforge}/github.env"
-  do
+    "${DOTFORGE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/dotforge}/github.env"; do
     if [ -f "$DF_ENV_FILE" ]; then
       DF_TOKEN=$(sed -n 's/^[[:space:]]*GH_TOKEN=//p' "$DF_ENV_FILE" | head -n 1)
       if [ -z "$DF_TOKEN" ]; then
