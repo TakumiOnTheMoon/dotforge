@@ -1,4 +1,6 @@
 # shellcheck shell=sh
+# shellcheck disable=SC2016  # dpkg-query format string is intentionally literal
+
 # APT adapter (Ubuntu/Debian). No dist-upgrade, no automatic autoremove.
 
 DF_APT_BIN="${DF_APT_BIN:-apt}"
@@ -12,7 +14,10 @@ df_pkg_plan() {
     upgrade) printf 'upgrade installed packages: apt-get upgrade (no dist-upgrade)\n' ;;
     cleanup) printf 'remove unused packages: apt-get autoremove (explicit only)\n' ;;
     list) printf 'list installed packages: dpkg-query\n' ;;
-    *) printf 'unknown action: %s\n' "$1"; return 1 ;;
+    *)
+      printf 'unknown action: %s\n' "$1"
+      return 1
+      ;;
   esac
 }
 
@@ -23,6 +28,9 @@ df_pkg_run() {
     upgrade) df_priv "$DF_APT_GET_BIN" upgrade ;;
     cleanup) df_priv "$DF_APT_GET_BIN" autoremove ;;
     list) "$DF_DPKG_QUERY_BIN" -W -f='${Package} ${Version}\n' ;;
-    *) df_msg error "unknown package action: $1"; return 1 ;;
+    *)
+      df_msg error "unknown package action: $1"
+      return 1
+      ;;
   esac
 }

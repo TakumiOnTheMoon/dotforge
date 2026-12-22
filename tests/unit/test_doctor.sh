@@ -1,4 +1,6 @@
 #!/bin/sh
+# shellcheck disable=SC2034  # consumed by sourced detect.sh via environment
+
 # Unit tests for read-only doctor output.
 . "$(dirname "$0")/../helpers/test_helper.sh"
 df_test_init

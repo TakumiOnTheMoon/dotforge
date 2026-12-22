@@ -2,9 +2,9 @@
 # Run all portable shell tests.
 set -eu
 
-DF_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+DF_ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$DF_ROOT"
-export DOTFORGE_ROOT=$DF_ROOT
+export DOTFORGE_ROOT="$DF_ROOT"
 
 DF_FAIL=0
 for DF_TEST in tests/unit/*.sh tests/integration/*.sh; do
@@ -13,5 +13,8 @@ for DF_TEST in tests/unit/*.sh tests/integration/*.sh; do
   sh "$DF_TEST" || DF_FAIL=1
 done
 
-[ "$DF_FAIL" -eq 0 ] || { printf 'tests failed\n' >&2; exit 1; }
+[ "$DF_FAIL" -eq 0 ] || {
+  printf 'tests failed\n' >&2
+  exit 1
+}
 printf '\nall tests passed\n'

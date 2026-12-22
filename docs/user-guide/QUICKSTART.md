@@ -59,7 +59,7 @@ Native `ls` is never overridden. Third-party tools are optional.
 
 ```sh
 mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/dotforge"
-cp config/examples/local.sh.example "${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh"
+cp config/templates/local.sh.example "${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh"
 ```
 
 Edit `local.sh` for machine-specific aliases or flags. Do not put secrets in it.

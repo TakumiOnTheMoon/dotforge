@@ -27,11 +27,10 @@ else
   df_assert 'unknown module marker absent' true
 fi
 
-df_load_module "$DF_TEST_FIXTURES/does-not-exist.sh" missing >/dev/null 2>&1
-if [ $? -ne 0 ]; then
-  df_assert 'missing module returns non-zero' true
-else
+if df_load_module "$DF_TEST_FIXTURES/does-not-exist.sh" missing > /dev/null 2>&1; then
   df_assert 'missing module returns non-zero' false
+else
+  df_assert 'missing module returns non-zero' true
 fi
 
 df_test_summary

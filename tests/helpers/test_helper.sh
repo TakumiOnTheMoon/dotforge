@@ -1,11 +1,13 @@
 #!/bin/sh
+# shellcheck disable=SC2034  # consumed by test scripts via source
+
 # Portable test harness (no external dependency such as Bats).
 DF_TEST_NAME=${DF_TEST_NAME:-$(basename "$0")}
 DF_TEST_PASS=0
 DF_TEST_FAIL=0
 
 df_test_init() {
-  DOTFORGE_ROOT=${DOTFORGE_ROOT:-$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)}
+  DOTFORGE_ROOT=${DOTFORGE_ROOT:-$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)}
   export DOTFORGE_ROOT
   DF_TEST_FIXTURES=$DOTFORGE_ROOT/tests/fixtures
   df_test_start
@@ -60,7 +62,7 @@ df_assert_file_contains() {
   DF_ASSERT_DESC=$1
   DF_FILE=$2
   DF_NEEDLE=$3
-  if grep -q -- "$DF_NEEDLE" "$DF_FILE" 2>/dev/null; then
+  if grep -q -- "$DF_NEEDLE" "$DF_FILE" 2> /dev/null; then
     DF_TEST_PASS=$((DF_TEST_PASS + 1))
     printf '  ok   %s\n' "$DF_ASSERT_DESC"
   else

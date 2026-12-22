@@ -38,7 +38,7 @@ Failure experience: if the marker block is inconsistent, the installer stops wit
 
 ## Configuration extension
 
-Users copy `config/examples/local.sh.example` to `~/.config/dotforge/local.sh`. This file is loaded last and can override aliases, functions and variables. It is never tracked by Git.
+Users copy `config/templates/local.sh.example` to `~/.config/dotforge/local.sh`. This file is loaded last and can override aliases, functions and variables. It is never tracked by Git.
 
 ## Uninstall and recovery
 

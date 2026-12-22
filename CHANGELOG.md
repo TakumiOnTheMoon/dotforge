@@ -7,6 +7,14 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Added
 
 - `bootstrap/setup.sh`: one-command machine setup that auto-detects OS/Shell, resolves the rc file, backs up and installs
+- Vim configuration management with separate `vim/macos.vim` and `vim/linux.vim`, shared common/theme modules, local override, and non-destructive install/uninstall scripts
+- Vim unit and integration tests, plus `vim -S` syntax checks in `scripts/lint.sh`
+- `config/templates/*.example` as the only tracked local-config templates; machine-local configs use `local.sh` / `local.vim` under the XDG config directory and are gitignored
+- `bootstrap/init-local.sh` to force first-run local config creation from templates without overwriting existing files
+- `.gitignore` rules for `*.local`, `*.local.*`, `*.exp`, `*.exp.*`, `local.sh`, `local.vim` and `.env.local`
+- `.github/CODEOWNERS` and `docs/development/BRANCH-PROTECTION.md` defining protected `main`, required checks and PR governance
+
+
 - AGENTS.md section 29 defining the natural-language trigger workflow
 - Integration tests for the setup workflow in temporary HOME directories
 
@@ -16,6 +24,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - Shell detection now prefers the current interpreter (`BASH_VERSION`/`ZSH_VERSION`) over `$SHELL`, so `df-doctor` reports `bash` when running inside Bash even if the login shell is zsh
 
 ### Changed
+
+- CI lint now passes with ShellCheck 0.10.0 and shfmt 3.10.0: all shell files were formatted with the exact CI flags, and remaining ShellCheck findings were resolved with targeted explanations for intentional literal shell snippets and module-consumed variables
 
 - AGENTS.md now requires an explicit post-change report for every task that modifies repository or machine configuration
 

@@ -1,4 +1,6 @@
 #!/bin/sh
+# shellcheck disable=SC2016  # shell code passed to sh -c is intentionally single-quoted
+
 # Unit tests for profiles and local overrides.
 . "$(dirname "$0")/../helpers/test_helper.sh"
 df_test_init

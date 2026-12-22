@@ -1,5 +1,12 @@
 # Compatibility Matrix
 
+## Vim configuration status
+
+| Platform | Status | Notes |
+|---|---|---|
+| macOS Vim 9.1 | Tested locally | Loader, common settings, macOS branch and theme sourced with `vim -Nu NONE`; baseline from an existing macOS user `~/.vimrc` |
+| Linux Vim 9.x | Designed, not host-tested | `vim/linux.vim` uses `desert` fallback and conditional `unnamedplus`; platform branch tested by forcing `g:dotforge_vim_platform` in the unit test |
+
 Status legend:
 
 - **Tested** — observed in the current development session (see [TEST-ENVIRONMENT.md](../testing/TEST-ENVIRONMENT.md)).

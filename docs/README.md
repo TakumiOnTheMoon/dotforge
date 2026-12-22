@@ -1,4 +1,12 @@
 # Dotforge documentation
+- [Vim configuration](user-guide/VIM.md)
+- [Vim migration notes](development/VIM-MIGRATION.md)
+- [Local configuration convention](development/LOCAL-CONFIG.md)
+- [Branch protection policy](development/BRANCH-PROTECTION.md)
+
+
+
+
 
 Start here depending on what you need.
 

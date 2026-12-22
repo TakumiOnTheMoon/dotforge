@@ -36,6 +36,10 @@ make check
 1. Add it to the correct `shell/aliases/*.sh` file.
 2. Register it with `df_command_register 'name|alias|platforms|deps|description'`.
 3. Prefer read-only, low-risk commands. Never add force push, hard reset or bulk deletion aliases.
+- `main` is protected: all changes must arrive via pull request with required status checks passing
+- Never force-push, delete or rewrite `main`; see [branch protection policy](docs/development/BRANCH-PROTECTION.md)
+
+
 4. Update `docs/user-guide/ALIASES.md` and add a test in `tests/unit/test_aliases.sh`.
 
 ## Adding platform support

@@ -3,12 +3,12 @@
 # Must stay POSIX sh compatible (no arrays, no local, no bashisms).
 
 df_has_cmd() {
-  command -v "$1" >/dev/null 2>&1
+  command -v "$1" > /dev/null 2>&1
 }
 
 df_is_true() {
   case "$1" in
-    1|true|TRUE|yes|YES|on|ON) return 0 ;;
+    1 | true | TRUE | yes | YES | on | ON) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -35,7 +35,7 @@ df_repo_root() {
 
 df_version() {
   if [ -z "${DF_VERSION:-}" ]; then
-    DF_VERSION=$(cat "$(df_repo_root)/VERSION" 2>/dev/null || printf 'unknown')
+    DF_VERSION=$(cat "$(df_repo_root)/VERSION" 2> /dev/null || printf 'unknown')
   fi
   printf '%s\n' "$DF_VERSION"
 }
@@ -65,7 +65,7 @@ df_confirm() {
   fi
   read -r _df_answer || return 1
   case $_df_answer in
-    y|Y|yes|YES|Yes) return 0 ;;
+    y | Y | yes | YES | Yes) return 0 ;;
     *) return 1 ;;
   esac
 }

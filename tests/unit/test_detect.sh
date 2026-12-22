@@ -1,4 +1,6 @@
 #!/bin/sh
+# shellcheck disable=SC2016  # shell code passed to bash -c is intentionally single-quoted
+
 # Unit tests for platform detection.
 . "$(dirname "$0")/../helpers/test_helper.sh"
 df_test_init
@@ -70,8 +72,7 @@ DF_RUNTIME_SHELL=$(env -u DF_SHELL_FOR_TEST SHELL=/bin/zsh bash -c '
   . "$DOTFORGE_ROOT/shell/core/detect.sh"
   df_detect_shell
   printf "%s" "$DF_SHELL_NAME"
-' 2>/dev/null)
+' 2> /dev/null)
 df_assert_eq 'runtime bash detected over $SHELL' bash "$DF_RUNTIME_SHELL"
-
 
 df_test_summary

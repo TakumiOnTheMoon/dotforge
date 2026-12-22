@@ -19,7 +19,7 @@ df_doctor() {
   fi
 
   case $DF_OS in
-    darwin|linux) df_doctor_line OK os "$DF_OS" ;;
+    darwin | linux) df_doctor_line OK os "$DF_OS" ;;
     *) df_doctor_line ERROR os "$DF_OS" ;;
   esac
   case $DF_DISTRO_ID in
@@ -28,15 +28,15 @@ df_doctor() {
     *) df_doctor_line OK distro "$DF_DISTRO_ID ($DF_DISTRO_PRETTY_NAME)" ;;
   esac
   case $DF_ARCH in
-    arm64|x86_64) df_doctor_line OK arch "$DF_ARCH" ;;
+    arm64 | x86_64) df_doctor_line OK arch "$DF_ARCH" ;;
     *) df_doctor_line WARN arch "$DF_ARCH" ;;
   esac
   case $DF_SHELL_NAME in
-    bash|zsh) df_doctor_line OK shell "$DF_SHELL_NAME $DF_SHELL_VERSION" ;;
+    bash | zsh) df_doctor_line OK shell "$DF_SHELL_NAME $DF_SHELL_VERSION" ;;
     *) df_doctor_line WARN shell "$DF_SHELL_NAME" ;;
   esac
   case ${DF_PROFILE:-unknown} in
-    default|development|server) df_doctor_line OK profile "$DF_PROFILE" ;;
+    default | development | server) df_doctor_line OK profile "$DF_PROFILE" ;;
     *) df_doctor_line ERROR profile "${DF_PROFILE:-unknown}" ;;
   esac
 

@@ -1,16 +1,18 @@
 #!/bin/sh
+# shellcheck disable=SC2016  # generated shell snippets are intentionally single-quoted
+
 # Dotforge installer — non-destructive, idempotent, no sudo, no network.
 set -eu
 
-DF_SELF_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-DF_ROOT=$(CDPATH= cd -- "$DF_SELF_DIR/.." && pwd)
+DF_SELF_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+DF_ROOT=$(CDPATH='' cd -- "$DF_SELF_DIR/.." && pwd)
 DF_SHELL=
 DF_RC_FILE=
 DF_PROFILE=default
 DF_ASSUME_YES=
 
 usage() {
-  cat <<'EOF'
+  cat << 'EOF'
 Usage: ./bootstrap/install.sh [--shell bash|zsh|sh] [--rc-file PATH]
                               [--profile default|development|server]
                               [--yes] [--help]
@@ -24,22 +26,37 @@ while [ $# -gt 0 ]; do
   case $1 in
     --shell)
       shift
-      [ $# -gt 0 ] || { printf 'ERROR: --shell requires a value\n' >&2; exit 2; }
+      [ $# -gt 0 ] || {
+        printf 'ERROR: --shell requires a value\n' >&2
+        exit 2
+      }
       DF_SHELL=$1
       ;;
     --rc-file)
       shift
-      [ $# -gt 0 ] || { printf 'ERROR: --rc-file requires a value\n' >&2; exit 2; }
+      [ $# -gt 0 ] || {
+        printf 'ERROR: --rc-file requires a value\n' >&2
+        exit 2
+      }
       DF_RC_FILE=$1
       ;;
     --profile)
       shift
-      [ $# -gt 0 ] || { printf 'ERROR: --profile requires a value\n' >&2; exit 2; }
+      [ $# -gt 0 ] || {
+        printf 'ERROR: --profile requires a value\n' >&2
+        exit 2
+      }
       DF_PROFILE=$1
       ;;
-    --yes|-y) DF_ASSUME_YES=1 ;;
-    --help|-h) usage; exit 0 ;;
-    *) printf 'ERROR: unknown option: %s\n' "$1" >&2; exit 2 ;;
+    --yes | -y) DF_ASSUME_YES=1 ;;
+    --help | -h)
+      usage
+      exit 0
+      ;;
+    *)
+      printf 'ERROR: unknown option: %s\n' "$1" >&2
+      exit 2
+      ;;
   esac
   shift
 done
@@ -52,16 +69,25 @@ case $DF_SHELL in
   bash) DF_DEFAULT_RC=.bashrc ;;
   zsh) DF_DEFAULT_RC=.zshrc ;;
   sh) DF_DEFAULT_RC=.profile ;;
-  *) printf 'ERROR: unsupported shell %s; use --shell bash|zsh|sh\n' "$DF_SHELL" >&2; exit 2 ;;
+  *)
+    printf 'ERROR: unsupported shell %s; use --shell bash|zsh|sh\n' "$DF_SHELL" >&2
+    exit 2
+    ;;
 esac
 case $DF_PROFILE in
-  default|development|server) ;;
-  *) printf 'ERROR: unknown profile %s\n' "$DF_PROFILE" >&2; exit 2 ;;
+  default | development | server) ;;
+  *)
+    printf 'ERROR: unknown profile %s\n' "$DF_PROFILE" >&2
+    exit 2
+    ;;
 esac
 if [ -z "$DF_RC_FILE" ]; then
   DF_RC_FILE=${HOME:-}/$DF_DEFAULT_RC
 fi
-[ -n "${HOME:-}" ] || { printf 'ERROR: HOME is not set\n' >&2; exit 1; }
+[ -n "${HOME:-}" ] || {
+  printf 'ERROR: HOME is not set\n' >&2
+  exit 1
+}
 
 DOTFORGE_ROOT=$DF_ROOT
 . "$DF_ROOT/shell/core/helpers.sh"
@@ -115,7 +141,7 @@ printf '  config:  %s\n' "$DF_CONFIG_DIR"
 printf '%s\n' '--- managed block ---'
 cat "$DF_TMP_BLOCK"
 
-if cmp -s "$DF_TMP_NEW" "$DF_RC_FILE" 2>/dev/null; then
+if cmp -s "$DF_TMP_NEW" "$DF_RC_FILE" 2> /dev/null; then
   printf 'Dotforge is already installed with this configuration; nothing changed.\n'
   exit 0
 fi

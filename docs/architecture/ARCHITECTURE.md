@@ -147,3 +147,23 @@ flowchart TD
 ## 11. Compatibility strategy
 
 Shared modules use POSIX `sh` syntax so Bash 3.2 and Zsh 5.x can source the same files. Platform differences are isolated in detection and package adapters. See [COMPATIBILITY.md](COMPATIBILITY.md).
+
+## 12. Vim configuration management
+
+Vim config is a separate track from shell config:
+
+```mermaid
+flowchart TD
+  VIMRC[~/.vimrc managed block] --> INIT[vim/init.vim]
+  INIT --> COMMON[vim/common.vim]
+  INIT --> PLATFORM{macOS or Linux}
+  PLATFORM --> MAC[vim/macos.vim]
+  PLATFORM --> LIN[vim/linux.vim]
+  INIT --> THEME[vim/theme.vim]
+  INIT --> LOCAL[local.vim outside Git]
+```
+
+- `vim/common.vim` is platform-neutral; `vim/macos.vim` and `vim/linux.vim` are deliberately separate.
+- `vim/theme.vim` is sourced after the platform colorscheme so highlight overrides are not lost.
+- `bootstrap/install-vim.sh` / `uninstall-vim.sh` use the same non-destructive marker/backup discipline as shell config.
+- Linux settings are designed but not yet sourced from a real Linux host; see [COMPATIBILITY.md](COMPATIBILITY.md).

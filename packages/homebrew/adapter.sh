@@ -8,7 +8,10 @@ df_pkg_plan() {
     upgrade) printf 'upgrade formulae: brew upgrade\n' ;;
     cleanup) printf 'clean old downloads: brew cleanup (explicit only)\n' ;;
     list) printf 'list installed formulae: brew list --formula\n' ;;
-    *) printf 'unknown action: %s\n' "$1"; return 1 ;;
+    *)
+      printf 'unknown action: %s\n' "$1"
+      return 1
+      ;;
   esac
 }
 
@@ -19,6 +22,9 @@ df_pkg_run() {
     upgrade) brew upgrade ;;
     cleanup) brew cleanup ;;
     list) brew list --formula ;;
-    *) df_msg error "unknown package action: $1"; return 1 ;;
+    *)
+      df_msg error "unknown package action: $1"
+      return 1
+      ;;
   esac
 }
