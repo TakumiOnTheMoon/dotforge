@@ -1533,7 +1533,7 @@ Agent 在执行时应优先运行上述脚本；不要把安装逻辑手写进 S
 
 - 不允许直接 push、force push 或删除 `main`；Rulesets 中启用 Restrict updates、Block force pushes、Restrict deletions
 - 所有变更通过 Pull Request 进入，至少 1 个 approval，要求 Code Owner review 与对话解决
-- 必须等待 `lint / shell-lint` 与 `test / Portable shell tests (Ubuntu)` 通过后再合并。
+- 必须等待 `shell-lint` 与 `Portable shell tests (Ubuntu)` 通过后再合并。
 - 合并前分支必须与 `main` 同步（strict status checks）。
 - 矩阵 job 未稳定前不加入必需检查，避免无关 runner 故障阻塞 PR。
 - 具体配置与 API 示例见 `docs/development/BRANCH-PROTECTION.md`。

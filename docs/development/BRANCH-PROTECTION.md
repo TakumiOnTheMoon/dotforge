@@ -22,8 +22,8 @@ Repository → Settings → Branches → Add branch ruleset / Branch protection 
   - ✅ Require status checks to pass before merging
   - ✅ Require branches to be up to date before merging（若 UI 出现该子项）
   - Required checks:
-    - `lint / shell-lint`
-    - `test / Portable shell tests (Ubuntu)`
+    - `shell-lint`
+    - `Portable shell tests (Ubuntu)`
 - Bypass list：留空（等价于包含管理员，不允许绕过）
 
 Optional after the matrix is stable:
@@ -39,8 +39,8 @@ Do not add matrix checks until they are consistently green, otherwise PRs will b
 
 | Check | Purpose |
 |---|---|
-| `lint / shell-lint` | ShellCheck, shfmt, bash/zsh syntax |
-| `test / Portable shell tests (Ubuntu)` | Unit + integration tests in a clean Linux environment |
+| `shell-lint` | ShellCheck, shfmt, bash/zsh syntax |
+| `Portable shell tests (Ubuntu)` | Unit + integration tests in a clean Linux environment |
 | macOS runner check | real Darwin smoke test |
 | container checks | Linux distribution detection coverage |
 
@@ -57,8 +57,8 @@ curl -X PUT \
     "required_status_checks": {
       "strict": true,
       "contexts": [
-        "lint / shell-lint",
-        "test / Portable shell tests (Ubuntu)"
+        "shell-lint",
+        "Portable shell tests (Ubuntu)"
       ]
     },
     "enforce_admins": true,
