@@ -24,6 +24,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 - Fixed: machine setup now honors the detected login shell (`$SHELL`) instead of a literal shell keyword in the request; added `sh` → `~/.profile` support
 - Shell detection now prefers the current interpreter (`BASH_VERSION`/`ZSH_VERSION`) over `$SHELL`, so `df-doctor` reports `bash` when running inside Bash even if the login shell is zsh
+- CI checkout now uses the PR head SHA explicitly, avoiding unavailable merge refs under protected-branch rules
+
 
 ### Changed
 

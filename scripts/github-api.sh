@@ -44,14 +44,14 @@ case $DF_ENDPOINT in
 esac
 
 if [ -n "$DF_DATA" ]; then
-  curl -sS -X "$DF_METHOD" \
+  curl -sSL -X "$DF_METHOD" \
     -H "Authorization: Bearer $DF_TOKEN" \
     -H 'Accept: application/vnd.github+json' \
     -H 'X-GitHub-Api-Version: 2022-11-28' \
     --data "$DF_DATA" \
     "$DF_URL"
 else
-  curl -sS -X "$DF_METHOD" \
+  curl -sSL -X "$DF_METHOD" \
     -H "Authorization: Bearer $DF_TOKEN" \
     -H 'Accept: application/vnd.github+json' \
     -H 'X-GitHub-Api-Version: 2022-11-28' \
