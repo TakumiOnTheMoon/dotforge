@@ -1,5 +1,10 @@
 # Vim Migration Notes
 
+Final standalone macOS template is tracked at `config/templates/vimrc.macos.slate.example` (113 lines, slate / cool dark, no machine-specific data).
+
+
+# Vim Migration Notes
+
 ## Sources
 
 - macOS host A: existing user `~/.vimrc`, native Vim 9.1 (macOS arm64)

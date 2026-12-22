@@ -22,6 +22,9 @@ Both observed hosts use macOS system Vim 9.1. Since one host had no user config,
 | `vim/theme.vim` | 256-color highlights applied after the platform colorscheme |
 
 macOS and Linux are deliberately separate files; a `g:dotforge_vim_platform` override exists for tests.
+| `config/templates/vimrc.macos.slate.example` | standalone macOS `~/.vimrc` template (slate / cool dark, no machine-specific data) |
+
+
 
 ## Install
 
@@ -49,6 +52,17 @@ Verify:
 ```sh
 vim --clean -S "$HOME/Developer/dotforge/vim/init.vim"
 ```
+
+## Standalone macOS vimrc template
+
+For users who prefer a single self-contained `~/.vimrc` instead of the Dotforge loader:
+
+```sh
+cp config/templates/vimrc.macos.slate.example ~/.vimrc
+```
+
+Back up the existing file first. The template contains no machine names, accounts, IPs or secrets.
+
 
 ## Local override
 
