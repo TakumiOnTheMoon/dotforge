@@ -8,6 +8,7 @@ df_test_init
 if ! command -v vim > /dev/null 2>&1; then
   printf '  SKIP vim is not installed\n'
   df_test_summary
+  exit 0
 fi
 
 DF_OUT=$(mktemp "${TMPDIR:-/tmp}/dotforge-vim-test.XXXXXX")

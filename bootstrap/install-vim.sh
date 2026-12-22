@@ -100,7 +100,15 @@ printf '  config:  %s\n' "$DF_CONFIG_DIR"
 printf '%s\n' '--- managed block ---'
 cat "$DF_TMP_BLOCK"
 
-if cmp -s "$DF_TMP_NEW" "$DF_RC_FILE" 2> /dev/null; then
+DF_ALREADY=0
+if [ -f "$DF_RC_FILE" ] && grep -q '^" >>> dotforge-vim >>>$' "$DF_RC_FILE"; then
+  DF_EXISTING_BLOCK=$(awk '/^" >>> dotforge-vim >>>$/{flag=1} flag{print} /^" <<< dotforge-vim <<<$/{flag=0}' "$DF_RC_FILE")
+  DF_GENERATED_BLOCK=$(cat "$DF_TMP_BLOCK")
+  if [ "$DF_EXISTING_BLOCK" = "$DF_GENERATED_BLOCK" ]; then
+    DF_ALREADY=1
+  fi
+fi
+if [ "$DF_ALREADY" -eq 1 ]; then
   printf 'Dotforge Vim config is already installed with this configuration; nothing changed.\n'
   exit 0
 fi
