@@ -2,6 +2,18 @@
 
 `main` is the public release branch. It must be protected against force pushes, deletion and direct commits. In personal-developer mode, PRs are still required, but human approval is not; required status checks are the gate.
 
+## Branch taxonomy
+
+Keep the repository branch list small:
+
+- `main`: protected, releasable, always the integration target.
+- Current development branch: at most one active branch for ongoing work.
+- Major-version branch: only for large, long-running version work (`major/x`, `release/x`), created when needed.
+- Short-lived branches (`feat/`, `fix/`, `docs/`, `ci/`, Dependabot): create → verify → PR → merge → delete.
+
+After a branch has been verified and deployed, merge it into `main` and delete the branch. Do not keep stale branches as archives; Git history in `main` is the source of truth.
+
+
 ## Required settings (GitHub UI)
 
 Repository → Settings → Branches → Add branch ruleset / Branch protection rule for `main`:

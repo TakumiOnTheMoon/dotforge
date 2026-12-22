@@ -56,6 +56,8 @@ make check
 3. Update `docs/user-guide/PROFILES.md` and add a profile test.
 
 ## Pull requests
+- Keep only `main`, the current development branch, and occasional major-version branches. Delete short-lived branches after their PR is merged and deployed.
+
 
 - Use Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`.
 - Keep one logical change per PR.

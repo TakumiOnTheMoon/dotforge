@@ -28,6 +28,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - Vim unit test exits cleanly after skipping when Vim is unavailable in lightweight Linux CI containers
 - Installers no longer depend on `cmp` for idempotency; managed block comparison uses POSIX shell string comparison, fixing lightweight Linux containers without `diffutils`
 - macOS CI job now uses `macos-latest` instead of the unavailable `macos-14` runner label
+- Branch taxonomy documented: keep only `main`, one current development branch, and occasional major-version branches; delete verified/deployed branches after merging
+
 
 
 
