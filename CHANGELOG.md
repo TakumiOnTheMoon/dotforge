@@ -25,6 +25,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 - Public docs and templates generalized to remove machine names, user names, internal IPs, MACs and real home paths
 - CI checkout now uses the PR head branch explicitly and uses `actions/checkout@v7.0.1` for SHA-256 Git repositories
+- Vim unit test exits cleanly after skipping when Vim is unavailable in lightweight Linux CI containers
+
 - GitHub API helper reads `GH_TOKEN` from `~/.config/github.env` or environment without printing it
 
 ### Fixed
