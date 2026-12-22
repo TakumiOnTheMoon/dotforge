@@ -3,6 +3,8 @@
 - [Vim migration notes](development/VIM-MIGRATION.md)
 - [Local configuration convention](development/LOCAL-CONFIG.md)
 - [Branch protection policy](development/BRANCH-PROTECTION.md)
+- [GitHub authentication](development/GITHUB-AUTH.md)
+
 
 
 

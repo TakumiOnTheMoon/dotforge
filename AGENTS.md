@@ -1538,3 +1538,15 @@ Agent 在执行时应优先运行上述脚本；不要把安装逻辑手写进 S
 - 矩阵 job 未稳定前不加入必需检查，避免无关 runner 故障阻塞 PR。
 - 具体配置与 API 示例见 `docs/development/BRANCH-PROTECTION.md`。
 - Agent 不得尝试绕过保护规则；遇到权限或冲突问题停止并报告。
+
+---
+
+## 33. GitHub 凭据处理
+
+需要 GitHub API 权限时，只使用本机配置文件 `~/.config/github.env` 中的 `GH_TOKEN`，或环境变量 `GH_TOKEN`。
+
+- 不得把 token 写入任何被跟踪文件、聊天、Issue、PR 或日志。
+- 模板只能是 `config/templates/github.env.example`，且只能含占位符。
+- 使用 `scripts/github-api.sh` 调用 API；该脚本不打印 token。
+- token 必须是 fine-grained PAT，仅授权 `TakumiOnTheMoon/dotforge`，最小权限，定期轮换。
+- 若 token 暴露，立即撤销并重新生成。

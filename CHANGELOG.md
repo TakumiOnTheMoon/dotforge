@@ -12,6 +12,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - `config/templates/*.example` as the only tracked local-config templates; machine-local configs use `local.sh` / `local.vim` under the XDG config directory and are gitignored
 - `bootstrap/init-local.sh` to force first-run local config creation from templates without overwriting existing files
 - `.gitignore` rules for `*.local`, `*.local.*`, `*.exp`, `*.exp.*`, `local.sh`, `local.vim` and `.env.local`
+- `scripts/github-api.sh` and `config/templates/github.env.example` for authenticated GitHub operations without committing tokens
+
 - `.github/CODEOWNERS` and `docs/development/BRANCH-PROTECTION.md` defining protected `main`, required checks and PR governance
 
 

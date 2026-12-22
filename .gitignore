@@ -9,6 +9,8 @@
 local.sh
 local.vim
 .env.local
+github.env
+.env.github
 
 # Test artifacts
 .tmp/
