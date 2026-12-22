@@ -1,0 +1,7 @@
+# Dotforge manual entry point for Bash.
+# Normally bootstrap/install.sh adds a marker block to ~/.bashrc instead.
+_df_src=${BASH_SOURCE[0]:-$0}
+DOTFORGE_ROOT=$(CDPATH= cd -- "$(dirname -- "$_df_src")/.." && pwd)
+export DOTFORGE_ROOT
+. "$DOTFORGE_ROOT/shell/init.sh"
+unset _df_src

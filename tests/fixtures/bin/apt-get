@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fixture: fake apt-get used only for PATH-based detection tests.
+exit 0

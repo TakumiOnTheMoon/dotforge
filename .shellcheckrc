@@ -1,0 +1,8 @@
+# ShellCheck configuration for Dotforge
+# Shared modules are POSIX sh: sh is the default dialect.
+shell=sh
+
+# Dynamic sourcing is the core of the module loader and local overrides.
+# The paths are always repo-provided or user-provided and are quoted.
+disable=SC1090
+disable=SC1091

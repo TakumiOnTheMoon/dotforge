@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an improvement to Dotforge
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Aliases
+        - Functions
+        - Package management
+        - Platform support
+        - Installer
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility or safety concerns
+      description: Consider startup performance, optional dependencies and privilege use.
+  - type: checkboxes
+    id: non-goals
+    attributes:
+      label: I understand this project does not add auto-update, remote control or mandatory third-party tools
+      options:
+        - label: Confirmed
+          required: true

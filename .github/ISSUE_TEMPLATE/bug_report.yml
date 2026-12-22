@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a reproducible Dotforge problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include real credentials, private keys, shell history or internal hostnames.
+  - type: input
+    id: version
+    attributes:
+      label: Dotforge version or commit
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS / distribution and architecture
+      placeholder: "macOS 14 arm64 / Ubuntu 24.04 x86_64"
+    validations:
+      required: true
+  - type: input
+    id: shell
+    attributes:
+      label: Shell and version
+      placeholder: "zsh 5.9 / bash 3.2.57"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a temporary HOME if the issue involves install/uninstall.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual output
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true

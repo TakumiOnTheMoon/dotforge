@@ -1,0 +1,7 @@
+# Dotforge manual entry point for Zsh.
+# Normally bootstrap/install.sh adds a marker block to ~/.zshrc instead.
+_df_src=${(%):-%x}
+DOTFORGE_ROOT=$(CDPATH= cd -- "$(dirname -- "$_df_src")/.." && pwd)
+export DOTFORGE_ROOT
+. "$DOTFORGE_ROOT/shell/init.sh"
+unset _df_src

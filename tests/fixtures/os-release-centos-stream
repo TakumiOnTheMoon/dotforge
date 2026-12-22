@@ -1,0 +1,8 @@
+NAME="CentOS Stream"
+VERSION="9"
+ID=centos
+VERSION_ID="9"
+PRETTY_NAME="CentOS Stream 9"
+ANSI_COLOR="0;31"
+CPE_NAME="cpe:/o:centos:centos:9"
+HOME_URL="https://www.centos.org/"

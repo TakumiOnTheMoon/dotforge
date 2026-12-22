@@ -1,0 +1,18 @@
+# Dotforge local state
+.config/
+.private/
+*.local
+*.local.sh
+local.sh
+
+# Test artifacts
+.tmp/
+tmp/
+coverage/
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/

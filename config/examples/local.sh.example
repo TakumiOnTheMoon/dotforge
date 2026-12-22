@@ -1,0 +1,14 @@
+# Example local overrides — fictional values only.
+# Copy to: ${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh
+# This file is NOT tracked by Git when installed as local.sh.
+
+# DOTFORGE_PROFILE=development
+
+# Override an alias safely after defaults are loaded.
+# alias ll='ls -l'
+
+# Disable an optional integration by feature flag (example only).
+# DOTFORGE_PKG_MANAGER=homebrew
+
+# Add your own aliases/functions below. Do not put secrets here.
+alias example-hello='printf "hello from dotforge local config\n"'

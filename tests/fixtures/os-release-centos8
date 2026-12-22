@@ -1,0 +1,6 @@
+NAME="CentOS Linux"
+VERSION="8"
+ID=centos
+VERSION_ID="8"
+PRETTY_NAME="CentOS Linux 8"
+CPE_NAME="cpe:/o:centos:centos:8"
