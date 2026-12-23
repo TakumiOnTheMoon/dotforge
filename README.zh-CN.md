@@ -40,7 +40,7 @@ Dotforge 是一个开源、跨平台、模块化的 Unix Shell 配置与命令�
 
 ## Vim 与 Zsh 配色模板
 
-Dotforge 用「公开模板 + 本机标记区块」管理 Vim 与 Zsh 配色，不再使用运行时加载器。macOS Vim 使用 `config/templates/vimrc.macos.slate.example`，Zsh 配色使用 `config/templates/zsh-colors.example`。
+Dotforge 用「公开模板 + 本机标记区块」管理 Vim 与 Zsh 配色，不再使用运行时加载器。macOS Vim 使用 `config/templates/vimrc.macos.slate.example`，Linux Vim 使用 `config/templates/vimrc.linux.example`，Zsh 配色使用 `config/templates/zsh-colors.example`。
 
 ```sh
 ./bootstrap/apply-template.sh --target vim

@@ -1,8 +1,8 @@
 # Minimal developer entry points. No automatic dependency installation.
-.PHONY: lint test check doctor help setup init-local apply-vim apply-zsh-colors remove-vim remove-zsh-colors
+.PHONY: lint test check doctor help setup init-local apply-vim apply-vim-linux apply-zsh-colors remove-vim remove-vim-linux remove-zsh-colors
 
 help:
-	@printf 'Targets: init-local, setup, apply-vim, apply-zsh-colors, remove-vim, remove-zsh-colors, lint, test, check, doctor\n'
+	@printf 'Targets: init-local, setup, apply-vim, apply-vim-linux, apply-zsh-colors, remove-vim, remove-vim-linux, remove-zsh-colors, lint, test, check, doctor\n'
 
 init-local:
 	./bootstrap/init-local.sh
@@ -13,11 +13,17 @@ setup:
 apply-vim:
 	./bootstrap/apply-template.sh --target vim
 
+apply-vim-linux:
+	./bootstrap/apply-template.sh --target vim-linux
+
 apply-zsh-colors:
 	./bootstrap/apply-template.sh --target zsh-colors
 
 remove-vim:
 	./bootstrap/apply-template.sh --target vim --remove
+
+remove-vim-linux:
+	./bootstrap/apply-template.sh --target vim-linux --remove
 
 remove-zsh-colors:
 	./bootstrap/apply-template.sh --target zsh-colors --remove

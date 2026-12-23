@@ -11,7 +11,7 @@ DF_REMOVE=0
 
 usage() {
   cat << 'EOF'
-Usage: ./bootstrap/apply-template.sh --target vim|zsh-colors [--rc-file PATH] [--yes] [--remove] [--help]
+Usage: ./bootstrap/apply-template.sh --target vim|vim-linux|zsh-colors [--rc-file PATH] [--yes] [--remove] [--help]
 
 Applies a public template into the user's rc file using a managed block.
 Existing rc content is preserved and backed up before any change.
@@ -56,8 +56,12 @@ done
 }
 
 case $DF_TARGET in
-  vim)
-    DF_TEMPLATE=$DF_ROOT/config/templates/vimrc.macos.slate.example
+  vim | vim-linux)
+    if [ "$DF_TARGET" = vim ]; then
+      DF_TEMPLATE=$DF_ROOT/config/templates/vimrc.macos.slate.example
+    else
+      DF_TEMPLATE=$DF_ROOT/config/templates/vimrc.linux.example
+    fi
     DF_START='" >>> dotforge-vim >>>'
     DF_END='" <<< dotforge-vim <<<'
     DF_COMMENT='" Dotforge Vim managed block, do not edit manually'
@@ -71,7 +75,7 @@ case $DF_TARGET in
     [ -z "$DF_RC_FILE" ] && DF_RC_FILE=$HOME/.zshrc
     ;;
   *)
-    printf 'ERROR: --target must be vim or zsh-colors\n' >&2
+    printf 'ERROR: --target must be vim, vim-linux or zsh-colors\n' >&2
     exit 2
     ;;
 esac

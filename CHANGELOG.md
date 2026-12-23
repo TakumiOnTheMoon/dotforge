@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
+- `config/templates/vimrc.linux.example`: Linux Vim template with `habamax`/`desert` fallback and conditional `unnamedplus`; `apply-template.sh --target vim-linux` support
+
 - `bootstrap/setup.sh`: one-command machine setup that auto-detects OS/Shell, resolves the rc file, backs up and installs
 - `bootstrap/init-local.sh` to force first-run local config creation from templates without overwriting existing files
 - `bootstrap/apply-template.sh`: generic managed-block installer for `vim` and `zsh-colors` with timestamped backups and idempotency
@@ -42,7 +44,6 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Planned
 
 - Optional eza/fzf/zoxide/Topgrade integrations
-- Linux Vim template when needed
 - Startup performance benchmark workflow
 
 ## [0.1.0] - 2026-12-22

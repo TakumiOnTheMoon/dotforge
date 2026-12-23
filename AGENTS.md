@@ -57,13 +57,13 @@ When the operator says this phrase, execute the machine setup workflow directly:
 Public repo tracks templates only:
 
 - `config/templates/*.example` — tracked; generic/fictional values only.
-- `config/templates/local.sh.example`, `local.vim.example`, `vimrc.macos.slate.example`, `zsh-colors.example`, `github.env.example`.
+- `config/templates/local.sh.example`, `local.vim.example`, `vimrc.macos.slate.example`, `vimrc.linux.example`, `zsh-colors.example`, `github.env.example`.
 - `~/.config/dotforge/local.sh`, `local.vim` — machine-local overrides, never committed.
 - `~/.vimrc`, `~/.zshrc` — local managed blocks, never committed.
 - `~/.config/github.env` — GitHub token, never committed.
 - `*.local`, `*.local.*`, `*.exp`, `*.exp.*` — ignored local/experimental files.
 
-Apply templates with `./bootstrap/apply-template.sh --target vim|zsh-colors [--yes] [--remove]`. Backups live in `~/.dotforge-backups/`.
+Apply templates with `./bootstrap/apply-template.sh --target vim|vim-linux|zsh-colors [--yes] [--remove]`. Backups live in `~/.dotforge-backups/`.
 
 New clones must run `./bootstrap/init-local.sh`; `setup.sh` calls it before installation.
 
