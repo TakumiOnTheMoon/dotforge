@@ -11,7 +11,13 @@ if has('termguicolors')
 else
   set t_Co=256        " 旧终端回退到 256 色
 endif
-colorscheme slate     " 冷灰深色，与 Terminal.app Pro 深色背景协调
+if !empty(globpath(&runtimepath, 'colors/slate.vim'))
+  colorscheme slate     " 冷灰深色，与 Terminal.app Pro 深色背景协调
+elseif !empty(globpath(&runtimepath, 'colors/habamax.vim'))
+  colorscheme habamax   " CI / 缺少 slate 时的现代深色回退
+elseif !empty(globpath(&runtimepath, 'colors/desert.vim'))
+  colorscheme desert    " 最后回退
+endif
 
 " 256 色高级感覆盖：同时提供 guifg，真彩色下更稳定
 highlight String ctermfg=114 guifg=#8FD4A8
