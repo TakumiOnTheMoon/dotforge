@@ -15,10 +15,14 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - `scripts/github-api.sh` and `config/templates/github.env.example` for authenticated GitHub operations without committing tokens
 - `.github/CODEOWNERS` and `docs/development/BRANCH-PROTECTION.md` defining protected `main` and required checks
 - Unit and integration tests for setup, local initialization, template application and the Vim template
+- `docs/architecture/REPOSITORY-STRUCTURE.md` defining the top-level directory contract, extension rules and the no-tool-directory policy
+
 
 ### Changed
 
 - Refactored from top-level `vim/` runtime loader to template-only dotfile management (ADR-008 supersedes ADR-007)
+- Slimmed `AGENTS.md` to red lines, workflow, local/template rules and documentation index; detailed rules live in `docs/`
+
 - Branch protection switched to personal-developer mode: PR required, status checks required, no human approval / Code Owner review gate
 - Removed Restrict updates from ruleset so PR merges work while Require pull request before merging still blocks direct pushes
 - Public docs and templates generalized to remove machine names, user names, internal IPs, MACs and real home paths

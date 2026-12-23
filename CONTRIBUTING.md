@@ -57,7 +57,7 @@ make check
 
 ## Pull requests
 - Keep only `main`, the current development branch, and occasional major-version branches. Delete short-lived branches after their PR is merged and deployed.
-
+- Follow `docs/architecture/REPOSITORY-STRUCTURE.md`: shell runtime in `shell/`, public dotfile templates in `config/templates/`, no tool-named top-level runtime directories.
 
 - Use Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`.
 - Keep one logical change per PR.
