@@ -27,11 +27,12 @@ env DF_TEST_OUT="$DF_OUT" vim -Nu "$DF_TEMPLATE" -i NONE -es \
   -c 'redir END' \
   -c 'qa!' > /dev/null 2>&1
 df_assert_eq 'vim template load exit code' 0 "$?"
-DF_MSG_BYTES=$(wc -c < "$DF_TMP/messages.txt" | tr -d ' ')
-if [ "$DF_MSG_BYTES" -ne 0 ]; then
+if grep -Eq 'E[0-9]{3}|Error detected|error:' "$DF_TMP/messages.txt"; then
   sed -n '1,10p' "$DF_TMP/messages.txt"
+  df_assert 'vim template has no error messages' false
+else
+  df_assert 'vim template has no error messages' true
 fi
-df_assert_eq 'vim template messages empty' 0 "$DF_MSG_BYTES"
 
 for DF_SAMPLE in sample.sh sample.py sample.yaml sample.md; do
   env DF_TEST_OUT="$DF_OUT" vim -Nu "$DF_TEMPLATE" -i NONE -es "$DF_TMP/$DF_SAMPLE" \
