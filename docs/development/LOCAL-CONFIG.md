@@ -25,7 +25,7 @@ The script:
 - never overwrites an existing local file;
 - can be called with `--check` to only verify that local files exist.
 
-`bootstrap/setup.sh` and `bootstrap/install-vim.sh` call this check automatically and initialize missing files before installation. `--dry-run` does not create local files.
+`bootstrap/setup.sh` calls this check automatically and initializes missing files before installation. `bootstrap/apply-template.sh` applies Vim and Zsh color templates with managed blocks. `--dry-run` does not create local files.
 
 ## What belongs where
 

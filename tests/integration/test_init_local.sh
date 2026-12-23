@@ -35,12 +35,11 @@ env HOME="$DF_HOME" DOTFORGE_CONFIG_DIR="$DF_CONFIG" \
   sh "$DOTFORGE_ROOT/bootstrap/init-local.sh" --check > /dev/null 2>&1
 df_assert_eq 'check passes after initialization' 0 "$?"
 
-if grep -q -F "$HOME" \
-  "$DOTFORGE_ROOT/config/templates/local.sh.example" \
-  "$DOTFORGE_ROOT/config/templates/local.vim.example" 2> /dev/null ||
-  grep -q -E '([0-9]{1,3}\.){3}[0-9]{1,3}|[A-Za-z0-9-]+\.(local|internal)$' \
-    "$DOTFORGE_ROOT/config/templates/local.sh.example" \
-    "$DOTFORGE_ROOT/config/templates/local.vim.example" 2> /dev/null; then
+DF_TEMPLATE_FILES=$(find "$DOTFORGE_ROOT/config/templates" -type f -name '*.example' | sort)
+# shellcheck disable=SC2086  # DF_TEMPLATE_FILES is a controlled newline-separated file list
+
+if grep -q -F "$HOME" $DF_TEMPLATE_FILES 2> /dev/null ||
+  grep -q -E '([0-9]{1,3}\.){3}[0-9]{1,3}|[A-Za-z0-9-]+\.(local|internal)$' $DF_TEMPLATE_FILES 2> /dev/null; then
   df_assert 'templates contain no machine-specific values' false
 else
   df_assert 'templates contain no machine-specific values' true

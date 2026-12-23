@@ -38,16 +38,16 @@ It detects macOS vs Linux and zsh vs bash, resolves `~/.zshrc` / `~/.bashrc`, ba
 
 See [docs/architecture/COMPATIBILITY.md](docs/architecture/COMPATIBILITY.md) for exact status.
 
-## Vim configuration
+## Vim and Zsh color templates
 
-Dotforge can also manage native Vim 9 config with separate macOS and Linux files. The baseline came from an existing macOS user `~/.vimrc`; another macOS host had no user Vim config.
+Dotforge manages Vim and Zsh colors as **public templates + local managed blocks**, not as a runtime loader. macOS uses `config/templates/vimrc.macos.slate.example`; Zsh colors use `config/templates/zsh-colors.example`.
 
 ```sh
-./bootstrap/install-vim.sh
-./bootstrap/uninstall-vim.sh
+./bootstrap/apply-template.sh --target vim
+./bootstrap/apply-template.sh --target zsh-colors
 ```
 
-See [Vim configuration](docs/user-guide/VIM.md).
+See [Vim configuration](docs/user-guide/VIM.md) and [Zsh colors](docs/user-guide/ZSH-COLORS.md).
 
 
 ## Quick start

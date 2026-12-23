@@ -4,8 +4,8 @@
 
 | Platform | Status | Notes |
 |---|---|---|
-| macOS Vim 9.1 | Tested locally | Loader, common settings, macOS branch and theme sourced with `vim -Nu NONE`; baseline from an existing macOS user `~/.vimrc` |
-| Linux Vim 9.x | Designed, not host-tested | `vim/linux.vim` uses `desert` fallback and conditional `unnamedplus`; platform branch tested by forcing `g:dotforge_vim_platform` in the unit test |
+| macOS Vim 9.1 | Tested locally | `config/templates/vimrc.macos.slate.example` sourced with `vim -Nu`; baseline from an existing macOS user `~/.vimrc` |
+| Linux Vim 9.x | Not implemented | Linux should use a separate template when required; no Linux runtime loader exists |
 
 Status legend:
 

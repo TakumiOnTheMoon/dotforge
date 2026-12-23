@@ -7,32 +7,25 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Added
 
 - `bootstrap/setup.sh`: one-command machine setup that auto-detects OS/Shell, resolves the rc file, backs up and installs
-- Vim configuration management with separate `vim/macos.vim` and `vim/linux.vim`, shared common/theme modules, local override, and non-destructive install/uninstall scripts
-- Vim unit and integration tests, plus `vim -S` syntax checks in `scripts/lint.sh`
-- `config/templates/*.example` as tracked local-config templates; machine-local configs use `local.sh` / `local.vim` under the XDG config directory and are gitignored
 - `bootstrap/init-local.sh` to force first-run local config creation from templates without overwriting existing files
-- `.gitignore` rules for `*.local`, `*.local.*`, `*.exp`, `*.exp.*`, `local.sh`, `local.vim`, `.env.local`, `github.env` and `.env.github`
-- `config/templates/vimrc.macos.slate.example`: standalone macOS Vim config template (slate / cool dark, eye-friendly, no machine-specific data)
+- `bootstrap/apply-template.sh`: generic managed-block installer for `vim` and `zsh-colors` with timestamped backups and idempotency
+- `config/templates/*.example` as the only tracked dotfile templates; machine-local configs stay outside Git and are gitignored
+- `config/templates/vimrc.macos.slate.example`: final macOS Vim config template (slate / cool dark, eye-friendly)
+- `config/templates/zsh-colors.example`: macOS Terminal color and prompt template
 - `scripts/github-api.sh` and `config/templates/github.env.example` for authenticated GitHub operations without committing tokens
 - `.github/CODEOWNERS` and `docs/development/BRANCH-PROTECTION.md` defining protected `main` and required checks
-- AGENTS.md section 29 defining the natural-language trigger workflow
-- Integration tests for the setup workflow in temporary HOME directories
+- Unit and integration tests for setup, local initialization, template application and the Vim template
 
 ### Changed
 
+- Refactored from top-level `vim/` runtime loader to template-only dotfile management (ADR-008 supersedes ADR-007)
 - Branch protection switched to personal-developer mode: PR required, status checks required, no human approval / Code Owner review gate
-- Branch protection ruleset removed Restrict updates so PR merges work while Require pull request before merging still blocks direct pushes
-
+- Removed Restrict updates from ruleset so PR merges work while Require pull request before merging still blocks direct pushes
 - Public docs and templates generalized to remove machine names, user names, internal IPs, MACs and real home paths
-- CI checkout now uses the PR head branch explicitly and uses `actions/checkout@v7.0.1` for SHA-256 Git repositories
-- Vim unit test exits cleanly after skipping when Vim is unavailable in lightweight Linux CI containers
-- Installers no longer depend on `cmp` for idempotency; managed block comparison uses POSIX shell string comparison, fixing lightweight Linux containers without `diffutils`
-- macOS CI job now uses `macos-latest` instead of the unavailable `macos-14` runner label
+- CI checkout uses PR head branch and `actions/checkout@v7.0.1` for SHA-256 Git repositories
+- Installers use POSIX shell comparison for idempotency, avoiding `cmp` dependency in lightweight Linux containers
+- macOS CI job uses `macos-latest` instead of unavailable `macos-14`
 - Branch taxonomy documented: keep only `main`, one current development branch, and occasional major-version branches; delete verified/deployed branches after merging
-
-
-
-
 - GitHub API helper reads `GH_TOKEN` from `~/.config/github.env` or environment without printing it
 
 ### Fixed
@@ -40,13 +33,13 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - Machine setup honors the detected login shell (`$SHELL`) instead of a literal shell keyword in the request; added `sh` to `~/.profile` support
 - Shell detection prefers the current interpreter (`BASH_VERSION` / `ZSH_VERSION`) over `$SHELL`
 - CI lint passes with ShellCheck 0.10.0 and shfmt 3.10.0 using the exact CI flags
-- Vim unit test asserts platform module guards instead of `clipboard=unnamed`, which is unavailable in minimal CI Vim builds
+- Vim unit test exits cleanly after skipping when Vim is unavailable in lightweight Linux CI containers
 
 ### Planned
 
 - Optional eza/fzf/zoxide/Topgrade integrations
+- Linux Vim template when needed
 - Startup performance benchmark workflow
-- Full cross-platform CI matrix
 
 ## [0.1.0] - 2026-12-22
 

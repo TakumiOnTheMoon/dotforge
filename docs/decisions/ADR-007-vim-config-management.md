@@ -1,6 +1,5 @@
 # ADR-007: Platform-separated Vim Configuration Management
-
-- Status: Accepted
+- Status: Superseded by ADR-008 (template-only dotfile management)
 - Date: 2026-12-22
 
 ## Context

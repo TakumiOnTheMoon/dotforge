@@ -1,94 +1,61 @@
 # Vim Configuration
 
-Dotforge manages Vim configuration separately from shell configuration.
+Dotforge manages Vim configuration as a **public template + local managed block**, not as a runtime plugin framework.
 
-## Observed baselines
+## Single source of truth
 
-| Machine | User Vim config | Action |
-|---|---|---|
-| macOS host A | existing user `~/.vimrc` | used as migration baseline |
-| macOS host B | no user `~/.vimrc` (only system Vim config) | no user config to merge |
+- `config/templates/vimrc.macos.slate.example`: final macOS Vim config (slate / cool dark, eye-friendly)
+- `~/.vimrc`: local file with a Dotforge managed block; never committed
+- `~/.config/dotforge/local.vim`: optional local overrides; never committed
 
-Both observed hosts use macOS system Vim 9.1. Since one host had no user config, the shared baseline comes from the host that had one.
+Linux Vim config should be a separate template (`config/templates/vimrc.linux.example`) when needed; macOS and Linux are never merged into one file.
 
-## Files
-
-| File | Purpose |
-|---|---|
-| `vim/init.vim` | loader: detects platform, sources common + platform + theme + local |
-| `vim/common.vim` | shared settings (indent, search, UI, autocmds) |
-| `vim/macos.vim` | macOS-only: `slate` colorscheme, `clipboard=unnamed` |
-| `vim/linux.vim` | Linux-only: `desert` fallback, `clipboard=unnamedplus` only with `+clipboard` |
-| `vim/theme.vim` | 256-color highlights applied after the platform colorscheme |
-
-macOS and Linux are deliberately separate files; a `g:dotforge_vim_platform` override exists for tests.
-| `config/templates/vimrc.macos.slate.example` | standalone macOS `~/.vimrc` template (slate / cool dark, no machine-specific data) |
-
-
-
-## Install
+## Apply
 
 ```sh
-./bootstrap/install-vim.sh
+./bootstrap/apply-template.sh --target vim
+./bootstrap/apply-template.sh --target vim --yes
 ```
 
 The installer:
 
-- backs up existing `~/.vimrc` under `${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/backups/`
-- writes only a marked block:
+- backs up `~/.vimrc` to `~/.dotforge-backups/`
+- writes a managed block:
 
 ```vim
 " >>> dotforge-vim >>>
-" Dotforge Vim configuration — managed block, do not edit manually
-source "/path/to/dotforge/vim/init.vim"
+...template content...
 " <<< dotforge-vim <<<
 ```
 
-- is idempotent: same configuration means no write and no new backup
-- uses `--yes` for automation; never uses sudo
+- is idempotent: same template means no write and no new backup
 
-Verify:
-
-```sh
-vim --clean -S "$HOME/Developer/dotforge/vim/init.vim"
-```
-
-## Standalone macOS vimrc template
-
-For users who prefer a single self-contained `~/.vimrc` instead of the Dotforge loader:
+## Remove
 
 ```sh
-cp config/templates/vimrc.macos.slate.example ~/.vimrc
+./bootstrap/apply-template.sh --target vim --remove
 ```
 
-Back up the existing file first. The template contains no machine names, accounts, IPs or secrets.
+Only the managed block is removed; other Vim config and `local.vim` are preserved.
 
-
-## Local override
-
-Machine-specific Vim settings live outside Git:
+## Verify
 
 ```sh
-${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.vim
+vim -Nu config/templates/vimrc.macos.slate.example -i NONE -es -c 'messages' -c 'qa!'
 ```
 
-`./bootstrap/init-local.sh` creates it from `config/templates/local.vim.example` on first run. It is loaded last and may override any Dotforge setting. Do not put secrets there.
+Visual checks (must be done by eye in Terminal.app): colors, cursor shapes, status line, search highlight, Chinese display.
 
-## Uninstall
+## Keymap cheat sheet
 
-```sh
-./bootstrap/uninstall-vim.sh
-```
+| Key | Action |
+|---|---|
+| `Esc Esc` | clear search highlight |
+| `,<Space>` | clear search highlight |
+| `,b` | list buffers |
+| `,s` | horizontal split |
+| `,v` | vertical split |
+| `,f` | `:find ` |
+| `,g` | `:grep! ` |
 
-Only the managed block is removed; user Vim config and `local.vim` are preserved.
-
-## Behavioral changes from the observed config
-
-- `autocmd`s are grouped to avoid duplicates when reloading.
-- `<Esc><Esc>` mapping is `<silent>`.
-- `set t_Co=256` was removed; modern Vim detects terminal colors.
-- `colorscheme slate` is guarded so a missing colorscheme does not error.
-- Terminal cursor-shape sequences are skipped when `TERM=dumb` or in GUI Vim.
-- Linux clipboard is only set when Vim has `+clipboard`.
-
-No default mapping was added for force quit, file writing or shell commands.
+Native Vim keys are preserved.

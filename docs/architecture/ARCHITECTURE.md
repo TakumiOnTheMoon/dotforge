@@ -148,22 +148,19 @@ flowchart TD
 
 Shared modules use POSIX `sh` syntax so Bash 3.2 and Zsh 5.x can source the same files. Platform differences are isolated in detection and package adapters. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
-## 12. Vim configuration management
+## 12. Dotfile template management
 
-Vim config is a separate track from shell config:
+Vim and Zsh color customizations are separate from the shell runtime:
 
 ```mermaid
 flowchart TD
-  VIMRC[~/.vimrc managed block] --> INIT[vim/init.vim]
-  INIT --> COMMON[vim/common.vim]
-  INIT --> PLATFORM{macOS or Linux}
-  PLATFORM --> MAC[vim/macos.vim]
-  PLATFORM --> LIN[vim/linux.vim]
-  INIT --> THEME[vim/theme.vim]
-  INIT --> LOCAL[local.vim outside Git]
+  TEMPLATES[config/templates/*.example] --> APPLY[bootstrap/apply-template.sh]
+  APPLY --> BACKUP[~/.dotforge-backups/]
+  APPLY --> RC[~/.vimrc or ~/.zshrc managed block]
+  RC --> LOCAL[~/.config/dotforge/local.sh or local.vim]
 ```
 
-- `vim/common.vim` is platform-neutral; `vim/macos.vim` and `vim/linux.vim` are deliberately separate.
-- `vim/theme.vim` is sourced after the platform colorscheme so highlight overrides are not lost.
-- `bootstrap/install-vim.sh` / `uninstall-vim.sh` use the same non-destructive marker/backup discipline as shell config.
-- Linux settings are designed but not yet sourced from a real Linux host; see [COMPATIBILITY.md](COMPATIBILITY.md).
+- `config/templates/vimrc.macos.slate.example` is the single source of truth for macOS Vim.
+- `config/templates/zsh-colors.example` is the single source of truth for Zsh colors and prompt.
+- Platform differences are expressed as separate templates, not runtime loaders.
+- `bootstrap/apply-template.sh` handles backup, idempotent managed-block replacement and removal.

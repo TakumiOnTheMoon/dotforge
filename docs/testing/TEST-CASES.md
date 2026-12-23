@@ -42,9 +42,9 @@
 | I-13 | Integration | unsupported OS | non-zero exit, no change | same |
 | I-14 | Integration | setup detects `sh` login shell | writes `~/.profile` block | `tests/integration/test_setup.sh` |
 | V-01 | Unit | Vim macos branch forced | indent 4, expandtab, `clipboard=unnamed`, loader guard | `tests/unit/test_vim.sh` |
-| V-02 | Unit | Vim linux branch forced | common indent and loader guard | same |
-| I-15 | Integration | Vim install in temp HOME | block added, user config preserved, backup created | `tests/integration/test_install_vim.sh` |
-| I-16 | Integration | Vim repeat install / uninstall | one block, no new backup, clean removal | same |
+| V-02 | Unit | Vim template filetype indent | sh/yaml/markdown 2, python 4 | same |
+| I-15 | Integration | apply-template zsh-colors/vim | managed block added, user config preserved, backup created | `tests/integration/test_apply_template.sh` |
+| I-16 | Integration | apply-template repeat/remove | one block, no new backup, clean removal | same |
 | I-17 | Integration | local config initialization | `--check` fails before init, templates copied, no overwrite, check passes after | `tests/integration/test_init_local.sh` |
 | I-18 | Integration | tracked templates privacy | templates contain no real home path, IP or internal hostname | same |
 

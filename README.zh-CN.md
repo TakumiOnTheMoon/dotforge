@@ -38,16 +38,16 @@ Dotforge 是一个开源、跨平台、模块化的 Unix Shell 配置与命令�
 
 详见 [兼容性矩阵](docs/architecture/COMPATIBILITY.md)。
 
-## Vim 配置管理
+## Vim 与 Zsh 配色模板
 
-Dotforge 也可管理原生 Vim 9 配置，macOS 与 Linux 分开加载。基线来自一份已有的 macOS 用户 `~/.vimrc`；另一台 macOS 主机没有用户级 Vim 配置。
+Dotforge 用「公开模板 + 本机标记区块」管理 Vim 与 Zsh 配色，不再使用运行时加载器。macOS Vim 使用 `config/templates/vimrc.macos.slate.example`，Zsh 配色使用 `config/templates/zsh-colors.example`。
 
 ```sh
-./bootstrap/install-vim.sh
-./bootstrap/uninstall-vim.sh
+./bootstrap/apply-template.sh --target vim
+./bootstrap/apply-template.sh --target zsh-colors
 ```
 
-详见 [Vim 配置说明](docs/user-guide/VIM.md)。
+详见 [Vim 配置说明](docs/user-guide/VIM.md) 与 [Zsh 配色说明](docs/user-guide/ZSH-COLORS.md)。
 
 
 ## 快速开始
