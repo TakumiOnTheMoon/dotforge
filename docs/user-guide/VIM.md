@@ -5,16 +5,19 @@ Dotforge manages Vim configuration as a **public template + local managed block*
 ## Single source of truth
 
 - `config/templates/vimrc.macos.slate.example`: final macOS Vim config (slate / cool dark, eye-friendly)
+- `config/templates/vimrc.linux.example`: Linux Vim config (`habamax`/`desert` fallback, conditional `unnamedplus`)
 - `~/.vimrc`: local file with a Dotforge managed block; never committed
 - `~/.config/dotforge/local.vim`: optional local overrides; never committed
 
-Linux Vim config should be a separate template (`config/templates/vimrc.linux.example`) when needed; macOS and Linux are never merged into one file.
+Linux Vim config should be a separate template (`config/templates/vimrc.linux.example`); macOS and Linux are never merged into one file.
 
 ## Apply
 
 ```sh
-./bootstrap/apply-template.sh --target vim
+./bootstrap/apply-template.sh --target vim          # macOS
+./bootstrap/apply-template.sh --target vim-linux    # Linux
 ./bootstrap/apply-template.sh --target vim --yes
+./bootstrap/apply-template.sh --target vim-linux --yes
 ```
 
 The installer:

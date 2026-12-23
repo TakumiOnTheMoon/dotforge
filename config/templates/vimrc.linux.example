@@ -1,0 +1,124 @@
+" ==========================================
+" 原生 Vim 极简高效配置 (.vimrc) - Linux 版
+" 基线：macOS 模板；Linux 独立管理，不复用 macOS 配色与剪贴板策略
+" ==========================================
+
+" --- 1. 基础外观与主题 ---
+syntax on             " 开启语法高亮
+set background=dark   " 声明背景为深色
+if has('termguicolors') && ($COLORTERM =~# 'truecolor' || $TERM =~# 'truecolor' || has('gui_running'))
+  set termguicolors   " 仅在终端声明真彩色时开启
+else
+  set t_Co=256        " 旧终端回退到 256 色
+endif
+if !empty(globpath(&runtimepath, 'colors/habamax.vim'))
+  colorscheme habamax   " Linux 深色首选
+elseif !empty(globpath(&runtimepath, 'colors/desert.vim'))
+  colorscheme desert    " 最后回退
+endif
+
+" 256 色高级感覆盖：同时提供 guifg，真彩色下更稳定
+highlight String ctermfg=114 guifg=#8FD4A8
+highlight Constant ctermfg=216 guifg=#E8B88A
+highlight Comment ctermfg=109 guifg=#7F9FB5 gui=italic cterm=italic
+highlight Statement ctermfg=139 guifg=#B79ACB
+highlight Type ctermfg=110 guifg=#8FB8D8
+highlight Identifier ctermfg=253 guifg=#D8DEE9
+highlight Normal ctermfg=252 guifg=#D8DEE9
+highlight LineNr ctermfg=109 guifg=#8FA3B0
+highlight CursorLineNr ctermfg=153 guifg=#CFE8FF gui=bold cterm=bold
+highlight Search ctermbg=58 guibg=#5A4A00 guifg=NONE ctermfg=NONE
+highlight Visual ctermbg=24 guibg=#3A4A5A guifg=NONE ctermfg=NONE
+highlight CursorLine ctermbg=235 guibg=#2A2A2A guifg=NONE ctermfg=NONE
+highlight StatusLine ctermbg=238 ctermfg=253 guibg=#303030 guifg=#D8DEE9
+highlight StatusLineNC ctermbg=235 ctermfg=245 guibg=#1E1E1E guifg=#909090
+
+" --- 2. 界面与显示 ---
+set number            " 显示绝对行号
+set cursorline        " 高亮当前行
+set showmatch         " 高亮匹配的括号 {} [] ()
+set colorcolumn=120   " 在第 120 列显示辅助线
+set ruler             " 右下角显示位置
+set laststatus=2      " 始终显示状态栏
+set showmode          " 显示当前模式
+set wildmenu          " 命令行补全菜单
+set wildmode=list:longest,full
+set wildignore=*.git/*,*.swp,*.tmp,node_modules/*
+set statusline=[%{mode()}]\ %F%m%r%h%w\ [%{&filetype}]\ %=Ln\ %l/%L,\ Col\ %c\ %P
+
+" --- 3. 搜索行为优化 ---
+set hlsearch          " 高亮搜索结果
+set incsearch         " 实时增量搜索
+set ignorecase        " 默认搜索忽略大小写
+set smartcase         " 搜索词含大写时精确匹配大小写
+" 连按两次 ESC 或 <Leader><Space> 取消搜索高亮
+nnoremap <silent> <ESC><ESC> :nohlsearch<CR>
+
+" --- 4. 核心缩进规范 ---
+set autoindent        " 继承上一行缩进
+set smartindent       " 智能缩进
+set tabstop=4         " Tab 显示宽度 4
+set shiftwidth=4      " 自动缩进宽度 4
+set softtabstop=4     " 退格删除宽度 4
+set expandtab         " Tab 转空格
+set backspace=indent,eol,start
+
+" --- 5. 文件类型与平台兼容 ---
+filetype plugin indent on
+set encoding=utf-8
+set fileencodings=utf-8,gb18030,ucs-bom,default,latin1
+augroup dotforge_filetypes
+  autocmd!
+  " Shell / SQL / YAML 习惯 2 空格缩进
+  autocmd FileType sh,zsh,sql,yaml setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
+  " Python 保持 4 空格
+  autocmd FileType python setlocal tabstop=4 shiftwidth=4 softtabstop=4 expandtab
+  " Markdown 使用 2 空格，便于列表与嵌套
+  autocmd FileType markdown setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
+  " Hive SQL 后缀识别
+  autocmd BufNewFile,BufRead *.hql setlocal filetype=sql
+augroup END
+
+" --- 6. 编辑效率与系统边界 ---
+if has('clipboard')
+  set clipboard=unnamedplus " Linux 剪贴板仅在 +clipboard 时启用
+endif
+set scrolloff=5        " 光标距屏幕上下边缘保留 5 行
+set history=1000       " 命令历史
+set undofile           " 持久撤销
+set undodir=~/.vim/undo
+if !isdirectory(expand('~/.vim/undo'))
+  call mkdir(expand('~/.vim/undo'), 'p')
+endif
+set mouse=a            " 鼠标支持（Terminal.app 需开启鼠标报告）
+set ttymouse=sgr
+set path=.,**          " :find 按需查找，不在启动时扫描
+
+" --- 7. 光标与高亮智能优化 ---
+augroup dotforge_cursorline
+  autocmd!
+  " 插入模式关闭当前行高亮，返回普通模式恢复
+  autocmd InsertEnter * setlocal nocursorline
+  autocmd InsertLeave * setlocal cursorline
+augroup END
+
+" 根据不同模式切换光标形状
+if !has('gui_running') && &term !=# 'dumb'
+  let &t_SI = "\<Esc>[5 q"  " Insert：细竖线
+  let &t_SR = "\<Esc>[4 q"  " Replace：下划线
+  let &t_EI = "\<Esc>[1 q"  " Normal：方块
+endif
+
+" --- 8. 少量效率快捷键（不覆盖常用原生键） ---
+let mapleader=","
+nnoremap <silent> <Leader><Space> :nohlsearch<CR>
+nnoremap <silent> <Leader>b :buffers<CR>
+nnoremap <silent> <Leader>s :split<CR>
+nnoremap <silent> <Leader>v :vsplit<CR>
+nnoremap <silent> <Leader>f :find<Space>
+nnoremap <silent> <Leader>g :grep!<Space>
+
+" --- 9. 本机覆盖（不入库） ---
+if filereadable(expand('~/.config/dotforge/local.vim'))
+  source ~/.config/dotforge/local.vim
+endif

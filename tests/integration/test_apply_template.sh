@@ -46,4 +46,11 @@ DF_MARKERS=$(grep -c -F -x '# >>> dotforge-colors >>>' "$DF_HOME/.zshrc" || :)
 df_assert_eq 'zsh managed block removed' 0 "$DF_MARKERS"
 df_assert_file_contains 'zsh user config survives removal' "$DF_HOME/.zshrc" 'existing zsh config'
 
+env HOME="$DF_HOME" sh "$DOTFORGE_ROOT/bootstrap/apply-template.sh" \
+  --target vim-linux --rc-file "$DF_HOME/.vimrc" --yes > /dev/null 2>&1
+df_assert_eq 'vim-linux apply exit code' 0 "$?"
+df_assert_file_contains 'vim-linux template applied' "$DF_HOME/.vimrc" 'Linux 版'
+DF_MARKERS=$(grep -c -F -x '" >>> dotforge-vim >>>' "$DF_HOME/.vimrc" || :)
+df_assert_eq 'vim-linux keeps one managed block' 1 "$DF_MARKERS"
+
 df_test_summary

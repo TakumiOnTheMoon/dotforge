@@ -40,7 +40,7 @@ See [docs/architecture/COMPATIBILITY.md](docs/architecture/COMPATIBILITY.md) for
 
 ## Vim and Zsh color templates
 
-Dotforge manages Vim and Zsh colors as **public templates + local managed blocks**, not as a runtime loader. macOS uses `config/templates/vimrc.macos.slate.example`; Zsh colors use `config/templates/zsh-colors.example`.
+Dotforge manages Vim and Zsh colors as **public templates + local managed blocks**, not as a runtime loader. macOS uses `config/templates/vimrc.macos.slate.example`, Linux uses `config/templates/vimrc.linux.example`, and Zsh colors use `config/templates/zsh-colors.example`.
 
 ```sh
 ./bootstrap/apply-template.sh --target vim

@@ -5,7 +5,7 @@
 | Platform | Status | Notes |
 |---|---|---|
 | macOS Vim 9.1 | Tested locally | `config/templates/vimrc.macos.slate.example` sourced with `vim -Nu`; baseline from an existing macOS user `~/.vimrc` |
-| Linux Vim 9.x | Not implemented | Linux should use a separate template when required; no Linux runtime loader exists |
+| Linux Vim 9.x | Tested in CI Vim | `config/templates/vimrc.linux.example` sourced with `vim -Nu`; clipboard and visual behavior not verified on a real Linux desktop terminal |
 
 Status legend:
 

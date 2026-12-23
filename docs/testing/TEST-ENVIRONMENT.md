@@ -31,7 +31,7 @@ This file records what was actually observed, not what is planned.
 | `./scripts/doctor.sh` | Darwin arm64, zsh 5.9, profile default, Homebrew detected; optional tools reported SKIP as expected |
 
 ## Not verified locally
-- Linux Vim template: not implemented; macOS and Linux templates are intentionally separate.
+- Linux Vim template: tested in CI Vim with `vim -Nu`; clipboard and visual behavior on real Linux desktop terminals not verified.
 
 
 - ShellCheck and shfmt checks (tools unavailable; CI workflow installs them).
