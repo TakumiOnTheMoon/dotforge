@@ -1515,8 +1515,9 @@ Agent 在执行时应优先运行上述脚本；不要把安装逻辑手写进 S
 
 公开仓库只提交模板，不提交任何一机一配置或用户隐私。
 
-- 跟踪模板：`config/templates/*.example`，只允许虚构值。
-- 本机配置：`${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh` 与 `local.vim`，不进 Git。
+- 跟踪模板：`config/templates/*.example`，只允许虚构/通用值；包括 `local.sh.example`、`local.vim.example`、`vimrc.macos.slate.example`、`zsh-colors.example`、`github.env.example`。
+- 本机配置：`~/.vimrc`、`~/.zshrc` 标记块与 `${XDG_CONFIG_HOME:-$HOME/.config}/dotforge/local.sh` / `local.vim`，不进 Git。
+- 应用模板：`./bootstrap/apply-template.sh --target vim|zsh-colors [--yes] [--remove]`；备份位于 `~/.dotforge-backups/`。
 - 实验/草稿：文件名使用 `.exp` 后缀，不进 Git。
 - 仓库内任何 `*.local`、`*.local.*`、`*.exp`、`*.exp.*` 均被 `.gitignore` 忽略。
 - 新用户克隆后必须运行 `./bootstrap/init-local.sh`：脚本从模板创建本机配置，且绝不覆盖已有文件。

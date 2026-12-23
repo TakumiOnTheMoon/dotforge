@@ -1,14 +1,4 @@
 # Dotforge documentation
-- [Vim configuration](user-guide/VIM.md)
-- [Vim migration notes](development/VIM-MIGRATION.md)
-- [Local configuration convention](development/LOCAL-CONFIG.md)
-- [Branch protection policy](development/BRANCH-PROTECTION.md)
-- [GitHub authentication](development/GITHUB-AUTH.md)
-
-
-
-
-
 
 Start here depending on what you need.
 
@@ -21,19 +11,22 @@ Start here depending on what you need.
 ## Architecture
 
 - [Architecture](architecture/ARCHITECTURE.md) — module boundaries, loading, install flow, performance
+- [Repository structure](architecture/REPOSITORY-STRUCTURE.md) — top-level directory contract and extension rules
 - [Compatibility](architecture/COMPATIBILITY.md) — tested/platform status matrix
 - [Modules](architecture/MODULES.md) — module contract and conventions
-- [Decisions](decisions/) — ADR-001 to ADR-006
+- [Decisions](decisions/) — ADR-001 to ADR-008
 
 ## User guide
 
-- [Quickstart](../docs/user-guide/QUICKSTART.md)
+- [Quickstart](user-guide/QUICKSTART.md)
 - [Installation](user-guide/INSTALLATION.md)
 - [Aliases](user-guide/ALIASES.md)
 - [Functions](user-guide/FUNCTIONS.md)
 - [Package management](user-guide/PACKAGE-MANAGEMENT.md)
 - [Profiles](user-guide/PROFILES.md)
 - [Customization](user-guide/CUSTOMIZATION.md)
+- [Vim configuration](user-guide/VIM.md)
+- [Zsh colors and prompt](user-guide/ZSH-COLORS.md)
 - [Troubleshooting](user-guide/TROUBLESHOOTING.md)
 - [Uninstall](user-guide/UNINSTALL.md)
 
@@ -43,6 +36,10 @@ Start here depending on what you need.
 - [Test cases](testing/TEST-CASES.md)
 - [Test environment](testing/TEST-ENVIRONMENT.md)
 - [Development guide](development/DEVELOPMENT.md)
+- [Local configuration convention](development/LOCAL-CONFIG.md)
+- [Vim migration notes](development/VIM-MIGRATION.md)
+- [Branch protection policy](development/BRANCH-PROTECTION.md)
+- [GitHub authentication](development/GITHUB-AUTH.md)
 - [Release process](releases/RELEASE-PROCESS.md)
 
 ## Top-level files

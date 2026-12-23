@@ -31,7 +31,7 @@ This file records what was actually observed, not what is planned.
 | `./scripts/doctor.sh` | Darwin arm64, zsh 5.9, profile default, Homebrew detected; optional tools reported SKIP as expected |
 
 ## Not verified locally
-- Real Linux Vim host: `vim/linux.vim` is unit-tested via forced platform only; not sourced on a real Linux distribution.
+- Linux Vim template: not implemented; macOS and Linux templates are intentionally separate.
 
 
 - ShellCheck and shfmt checks (tools unavailable; CI workflow installs them).

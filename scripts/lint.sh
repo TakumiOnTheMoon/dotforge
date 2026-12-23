@@ -13,13 +13,13 @@ for DF_F in $DF_SHELL_FILES; do
   bash -n "$DF_F" || DF_FAIL=1
 done
 printf 'checked %s shell files\n' "$(printf '%s\n' "$DF_SHELL_FILES" | wc -l | tr -d ' ')"
-DF_VIM_FILES=$(find vim -type f -name '*.vim' | sort)
-printf '== syntax: vim -S ==\n'
+DF_VIM_TEMPLATES=$(find config/templates -type f -name 'vimrc*.example' | sort)
+printf '== syntax: vim template ==\n'
 if command -v vim > /dev/null 2>&1; then
-  for DF_F in $DF_VIM_FILES; do
+  for DF_F in $DF_VIM_TEMPLATES; do
     vim -Nu NONE -n -es -S "$DF_F" -c 'qa!' > /dev/null 2>&1 || DF_FAIL=1
   done
-  printf 'checked %s vim files\n' "$(printf '%s\n' "$DF_VIM_FILES" | wc -l | tr -d ' ')"
+  printf 'checked %s vim templates\n' "$(printf '%s\n' "$DF_VIM_TEMPLATES" | wc -l | tr -d ' ')"
 else
   printf 'SKIP: vim not installed\n'
 fi

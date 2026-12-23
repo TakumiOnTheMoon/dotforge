@@ -33,7 +33,7 @@ Final standalone macOS template is tracked at `config/templates/vimrc.macos.slat
 
 ## Split rationale
 
-macOS uses `clipboard=unnamed` and prefers `slate`. Linux uses `desert` as a widely available fallback and conditional `unnamedplus`. These differences are concrete, so they live in `vim/macos.vim` and `vim/linux.vim` rather than being hidden in conditionals inside a single file.
+macOS uses `clipboard=unnamed` and prefers `slate`. Linux is intentionally kept as a separate future template rather than merged into the macOS file. ADR-008 supersedes the earlier runtime-loader design.
 
 ## Not migrated
 

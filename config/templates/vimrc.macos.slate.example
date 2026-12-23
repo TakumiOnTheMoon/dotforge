@@ -111,3 +111,8 @@ nnoremap <silent> <Leader>s :split<CR>
 nnoremap <silent> <Leader>v :vsplit<CR>
 nnoremap <silent> <Leader>f :find<Space>
 nnoremap <silent> <Leader>g :grep!<Space>
+
+" --- 9. 本机覆盖（不入库） ---
+if filereadable(expand('~/.config/dotforge/local.vim'))
+  source ~/.config/dotforge/local.vim
+endif
